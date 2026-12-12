@@ -69,19 +69,26 @@ export const ColorWheel: React.FC<Props> = ({ hue, size = 200, thickness = 20, o
   };
 
   return (
-    <canvas
-      ref={canvasRef}
-      width={size}
-      height={size}
-      role='slider'
-      aria-label={ariaLabel}
-      aria-valuemin={0}
-      aria-valuemax={360}
-      aria-valuenow={Math.round(hue)}
-      className='touch-none select-none'
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      style={{ display: 'block' }}
-    />
+    <div className='relative rounded-full focus-within:ring-2 focus-within:ring-ring'>
+      <input
+        type='range'
+        min={0}
+        max={360}
+        value={Math.round(hue)}
+        aria-label={ariaLabel}
+        onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
+        className='sr-only'
+      />
+      <canvas
+        ref={canvasRef}
+        width={size}
+        height={size}
+        aria-hidden='true'
+        className='touch-none select-none'
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        style={{ display: 'block' }}
+      />
+    </div>
   );
 };

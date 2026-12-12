@@ -49,7 +49,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     }
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (event: React.DragEvent<HTMLButtonElement>) => {
     event.preventDefault();
     if (disabled) return;
 
@@ -63,7 +63,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     }
   };
 
-  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+  const handleDragOver = (event: React.DragEvent<HTMLButtonElement>) => {
     event.preventDefault();
   };
 
@@ -85,46 +85,43 @@ export const FileUpload: React.FC<FileUploadProps> = ({
 
   return (
     <div className='space-y-3'>
-      <div
+      <input
+        ref={fileInputRef}
+        type='file'
+        onChange={handleFileSelect}
+        className='hidden'
+        disabled={disabled}
+        accept={accept}
+      />
+
+      <button
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         className={`min-h-32 w-full cursor-pointer rounded-md border-2 border-dashed border-input bg-background p-6 text-center transition-colors hover:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none ${
           disabled ? 'cursor-not-allowed opacity-50' : ''
         } ${className}`}
         onClick={openFileDialog}
-        role='button'
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if ((e.key === 'Enter' || e.key === ' ') && !disabled) {
-            openFileDialog();
-          }
-        }}
+        type='button'
+        disabled={disabled}
       >
-        <input
-          ref={fileInputRef}
-          type='file'
-          onChange={handleFileSelect}
-          className='hidden'
-          disabled={disabled}
-          accept={accept}
-        />
-
         {children || (
-          <div className='space-y-2'>
-            <div className='flex justify-center'>
+          <span className='block space-y-2'>
+            <span className='flex justify-center'>
               {fileInfo ? (
                 <File className='h-8 w-8 text-muted-foreground' />
               ) : (
                 <Upload className='h-8 w-8 text-muted-foreground' />
               )}
-            </div>
-            <p className='text-sm text-muted-foreground'>
+            </span>
+            <span className='block text-sm text-muted-foreground'>
               {fileInfo ? `${fileInfo.name} (${fileSizeFormatter(fileInfo.size)})` : placeholder || t('dropFile')}
-            </p>
-            {!fileInfo && supportedFormats && <p className='text-xs text-muted-foreground'>{supportedFormats}</p>}
-          </div>
+            </span>
+            {!fileInfo && supportedFormats && (
+              <span className='block text-xs text-muted-foreground'>{supportedFormats}</span>
+            )}
+          </span>
         )}
-      </div>
+      </button>
 
       {showInfo && fileInfo && (
         <div className='space-y-1 text-xs text-muted-foreground'>

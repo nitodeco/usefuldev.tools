@@ -84,9 +84,6 @@ export const useCsvOperations = () => {
       }, 300);
 
       return () => clearTimeout(timer);
-    } else {
-      setOutputText('');
-      setError('');
     }
   }, [inputText, convert]);
 
@@ -124,7 +121,14 @@ export const useCsvOperations = () => {
     mode,
     setMode,
     inputText,
-    setInputText,
+    setInputText: (value: string) => {
+      setInputText(value);
+
+      if (!value) {
+        setOutputText('');
+        setError('');
+      }
+    },
     outputText,
     options,
     setOptions,

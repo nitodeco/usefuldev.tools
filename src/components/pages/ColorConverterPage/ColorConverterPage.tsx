@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { ColorWheel } from '@/components/molecules/ColorPicker';
@@ -32,7 +32,6 @@ export const ColorConverterPage: React.FC = () => {
   const tx = useTranslations();
 
   const [model, setModel] = useState<PickerModel>('hsl');
-  const [hue, setHue] = useState<number>(200);
   const [alpha, setAlpha] = useState<number>(1);
 
   const [hsl, setHsl] = useState<HSL>({ h: 200, s: 60, l: 50, a: 1 });
@@ -61,11 +60,7 @@ export const ColorConverterPage: React.FC = () => {
     return yiq >= 128 ? 'text-black' : 'text-white';
   }, [currentRgba]);
 
-  useEffect(() => {
-    if (model === 'hsl') setHue(hsl.h);
-    if (model === 'oklch') setHue(oklch.h);
-    if (model === 'rgb') setHue(rgbaToHsl(rgb).h);
-  }, [model, hsl, oklch, rgb]);
+  const hue = model === 'hsl' ? hsl.h : model === 'oklch' ? oklch.h : rgbaToHsl(rgb).h;
 
   const handleHexInput = (value: string) => {
     try {
@@ -78,7 +73,6 @@ export const ColorConverterPage: React.FC = () => {
       const ok = rgbaToOklch(rgba);
 
       setOklch({ ...ok, a: alpha });
-      setHue(hslNew.h);
     } catch (_e) {
       // ignore
     }
@@ -126,7 +120,6 @@ export const ColorConverterPage: React.FC = () => {
             <ColorWheel
               hue={hue}
               onChange={(h) => {
-                setHue(h);
                 if (model === 'hsl') setHsl((s) => ({ ...s, h }));
                 if (model === 'oklch') setOklch((s) => ({ ...s, h }));
                 if (model === 'rgb') setRgb((prev) => ({ ...hslToRgba({ ...rgbaToHsl(prev), h }), a: alpha }));

@@ -1,12 +1,104 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { useAnalytics } from '@/hooks/use-analytics';
 
 import type { Base64FileInfo, Base64InputType, Base64Mode } from '../types';
 
 const MAX_FILE_SIZE = 10 * 1_024 * 1_024; // 10MB
+
+const formatFileSize = (bytes: number): string => {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+};
+
+const validateBase64 = (text: string): boolean => {
+  if (!text) return true;
+
+  try {
+    const base64Regex = /^[A-Za-z0-9+/]*={0,2}$/;
+
+    if (!base64Regex.test(text)) return false;
+
+    const decoded = atob(text);
+    const reencoded = btoa(decoded);
+
+    return reencoded === text;
+  } catch {
+    return false;
+  }
+};
+
+const encodeToBase64 = (text: string): string => {
+  if (!text) return '';
+
+  try {
+    return btoa(unescape(encodeURIComponent(text)));
+  } catch (error) {
+    console.error('Error encoding to Base64:', error);
+    throw new Error('Failed to encode text');
+  }
+};
+
+const decodeFromBase64 = (base64Text: string): string => {
+  if (!base64Text) return '';
+
+  try {
+    return decodeURIComponent(escape(atob(base64Text)));
+  } catch (error) {
+    console.error('Error decoding from Base64:', error);
+    throw new Error('Invalid Base64 format');
+  }
+};
+
+const fileToBase64 = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        const base64 = reader.result.split(',')[1] || reader.result;
+
+        resolve(base64);
+      } else {
+        reject(new Error('Failed to read file as Base64'));
+      }
+    };
+    reader.onerror = () => reject(new Error('Error reading file'));
+    reader.readAsDataURL(file);
+  });
+};
+
+const base64ToBlob = (base64: string, mimeType: string = 'application/octet-stream'): Blob => {
+  const byteArray = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
+
+  return new Blob([byteArray], { type: mimeType });
+};
+
+const detectMimeType = (base64: string): string => {
+  const signatures: Record<string, string> = {
+    '/9j/': 'image/jpeg',
+    'iVBORw0KGgo': 'image/png',
+    'R0lGOD': 'image/gif',
+    'UklGR': 'image/webp',
+    'JVBERi0': 'application/pdf',
+    'UEsDBB': 'application/zip',
+    'UEsDBC': 'application/zip',
+  };
+
+  for (const [signature, mimeType] of Object.entries(signatures)) {
+    if (base64.startsWith(signature)) {
+      return mimeType;
+    }
+  }
+
+  return 'application/octet-stream';
+};
 
 export const useBase64Operations = () => {
   const { track } = useAnalytics();
@@ -19,98 +111,6 @@ export const useBase64Operations = () => {
   const [error, setError] = useState<string | undefined>(undefined);
   const [isConverting, setIsConverting] = useState<boolean>(false);
   const [fileInfo, setFileInfo] = useState<Base64FileInfo | undefined>(undefined);
-
-  const formatFileSize = (bytes: number): string => {
-    if (bytes === 0) return '0 Bytes';
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
-
-  const validateBase64 = (text: string): boolean => {
-    if (!text) return true;
-
-    try {
-      const base64Regex = /^[A-Za-z0-9+/]*={0,2}$/;
-
-      if (!base64Regex.test(text)) return false;
-
-      const decoded = atob(text);
-      const reencoded = btoa(decoded);
-
-      return reencoded === text;
-    } catch {
-      return false;
-    }
-  };
-
-  const encodeToBase64 = (text: string): string => {
-    if (!text) return '';
-
-    try {
-      return btoa(unescape(encodeURIComponent(text)));
-    } catch (error) {
-      console.error('Error encoding to Base64:', error);
-      throw new Error('Failed to encode text');
-    }
-  };
-
-  const decodeFromBase64 = (base64Text: string): string => {
-    if (!base64Text) return '';
-
-    try {
-      return decodeURIComponent(escape(atob(base64Text)));
-    } catch (error) {
-      console.error('Error decoding from Base64:', error);
-      throw new Error('Invalid Base64 format');
-    }
-  };
-
-  const fileToBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          const base64 = reader.result.split(',')[1] || reader.result;
-
-          resolve(base64);
-        } else {
-          reject(new Error('Failed to read file as Base64'));
-        }
-      };
-      reader.onerror = () => reject(new Error('Error reading file'));
-      reader.readAsDataURL(file);
-    });
-  };
-
-  const base64ToBlob = (base64: string, mimeType: string = 'application/octet-stream'): Blob => {
-    const byteArray = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
-
-    return new Blob([byteArray], { type: mimeType });
-  };
-
-  const detectMimeType = (base64: string): string => {
-    const signatures: Record<string, string> = {
-      '/9j/': 'image/jpeg',
-      'iVBORw0KGgo': 'image/png',
-      'R0lGOD': 'image/gif',
-      'UklGR': 'image/webp',
-      'JVBERi0': 'application/pdf',
-      'UEsDBB': 'application/zip',
-      'UEsDBC': 'application/zip',
-    };
-
-    for (const [signature, mimeType] of Object.entries(signatures)) {
-      if (base64.startsWith(signature)) {
-        return mimeType;
-      }
-    }
-
-    return 'application/octet-stream';
-  };
 
   const handleFileUpload = useCallback(
     async (file: File) => {
@@ -134,12 +134,7 @@ export const useBase64Operations = () => {
           lastModified: file.lastModified,
         });
 
-        if (mode === 'encode') {
-          setInputText('');
-          setOutputText(base64Result);
-        } else {
-          setInputText(base64Result);
-        }
+        setOutputText(base64Result);
 
         setIsValid(true);
 
@@ -212,81 +207,42 @@ export const useBase64Operations = () => {
     }
   }, [outputText, isValid, mode, fileInfo, track]);
 
-  const convert = useCallback(async () => {
-    if (!inputText && inputType === 'text') {
-      setOutputText('');
-      setIsValid(true);
+  const convertText = useCallback(
+    (value: string, conversionMode: Base64Mode) => {
       setError(undefined);
-
-      return;
-    }
-
-    if (inputType === 'file' && !fileInfo) {
-      setOutputText('');
       setIsValid(true);
-      setError(undefined);
 
-      return;
-    }
+      if (!value) {
+        setOutputText('');
 
-    setIsConverting(true);
-    setError(undefined);
-
-    try {
-      const startTime = performance.now();
-      let result: string;
-      let valid = true;
-
-      if (mode === 'encode') {
-        if (inputType === 'file') {
-          result = outputText;
-        } else {
-          result = encodeToBase64(inputText);
-        }
-      } else {
-        valid = validateBase64(inputText);
-        if (!valid) {
-          setIsValid(false);
-          setError('Invalid Base64 format');
-          setOutputText('');
-
-          return;
-        }
-
-        if (inputType === 'file' || fileInfo) {
-          result = inputText;
-        } else {
-          result = decodeFromBase64(inputText);
-        }
+        return;
       }
 
-      const endTime = performance.now();
+      try {
+        const startTimeInMs = performance.now();
 
-      setOutputText(result);
-      setIsValid(valid);
+        if (conversionMode === 'decode' && !validateBase64(value)) {
+          throw new Error('Invalid Base64 format');
+        }
 
-      track('base64_converted', {
-        mode,
-        input_type: inputType,
-        input_length: inputText.length,
-        output_length: result.length,
-        time_ms: Math.round(endTime - startTime),
-        has_file: !!fileInfo,
-      });
-    } catch (conversionError) {
-      const errorMessage = conversionError instanceof Error ? conversionError.message : 'Conversion failed';
-
-      setError(errorMessage);
-      setIsValid(false);
-      setOutputText('');
-    } finally {
-      setIsConverting(false);
-    }
-  }, [inputText, inputType, mode, fileInfo, outputText, track]);
-
-  useEffect(() => {
-    void convert();
-  }, [convert]);
+        const result = conversionMode === 'encode' ? encodeToBase64(value) : decodeFromBase64(value);
+        setOutputText(result);
+        track('base64_converted', {
+          mode: conversionMode,
+          input_type: 'text',
+          input_length: value.length,
+          output_length: result.length,
+          time_ms: Math.round(performance.now() - startTimeInMs),
+          has_file: false,
+        });
+      } catch (conversionError) {
+        setError(conversionError instanceof Error ? conversionError.message : 'Conversion failed');
+        setIsValid(false);
+        setOutputText('');
+      }
+    },
+    [track],
+  );
 
   const clearAll = () => {
     setInputText('');
@@ -298,19 +254,26 @@ export const useBase64Operations = () => {
     track('base64_cleared');
   };
 
-  useEffect(() => {
-    if (inputType === 'text') {
-      setFileInfo(undefined);
-    }
-  }, [inputType]);
-
   return {
     mode,
-    setMode,
+    setMode: (nextMode: Base64Mode) => {
+      setMode(nextMode);
+
+      if (inputType === 'text') {
+        convertText(inputText, nextMode);
+      }
+    },
     inputType,
-    setInputType,
+    setInputType: (nextType: Base64InputType) => {
+      setInputType(nextType);
+      setFileInfo(undefined);
+      convertText(nextType === 'text' ? inputText : '', mode);
+    },
     inputText,
-    setInputText,
+    setInputText: (value: string) => {
+      setInputText(value);
+      convertText(value, mode);
+    },
     outputText,
     isValid,
     error,

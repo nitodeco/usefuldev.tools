@@ -9,21 +9,15 @@ import { Switch } from '@/components/atoms/Switch';
 import { Theme } from '@/types/theme';
 
 export const ThemeToggle: React.FC = () => {
-  const { setTheme, theme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const t = useTranslations('themeToggle');
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const toggleTheme = () => {
-    setTheme(theme === Theme.LIGHT ? Theme.DARK : Theme.LIGHT);
+    setTheme(resolvedTheme === Theme.LIGHT ? Theme.DARK : Theme.LIGHT);
   };
 
   const isDark = resolvedTheme === Theme.DARK;
 
-  if (!mounted) {
+  if (!resolvedTheme) {
     return (
       <div className='flex items-center gap-2 opacity-50'>
         <Sun className='h-[1.2rem] w-[1.2rem]' />

@@ -36,16 +36,24 @@ interface CookieProviderProps {
   children: React.ReactNode;
 }
 
+const subscribeToHydration = () => () => {};
+
 export const CookieProvider: React.FC<CookieProviderProps> = ({ children }) => {
-  const [consent, setConsent] = React.useState<CookieConsentState>(getDefaultConsentState);
-  const [showConsentDialog, setShowConsentDialog] = React.useState(false);
-  const [isInitialized, setIsInitialized] = React.useState(false);
+  const isHydrated = React.useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+  const [consent, setConsent] = React.useState(() => {
+    const maybeConsent = getCookieConsent();
+
+    return maybeConsent && hasValidConsent(maybeConsent) ? maybeConsent : getDefaultConsentState();
+  });
+  const showConsentDialog = consent.status === 'pending';
 
   const updateConsent = React.useCallback((newConsent: CookieConsentState) => {
     setConsent(newConsent);
     saveCookieConsent(newConsent);
-    updatePostHogConsent(newConsent);
-    setShowConsentDialog(false);
   }, []);
 
   const checkCanUseCookies = React.useCallback(
@@ -56,18 +64,10 @@ export const CookieProvider: React.FC<CookieProviderProps> = ({ children }) => {
   );
 
   React.useEffect(() => {
-    const existingConsent = getCookieConsent();
-
-    if (existingConsent && hasValidConsent(existingConsent)) {
-      setConsent(existingConsent);
-      updatePostHogConsent(existingConsent);
-      setShowConsentDialog(false);
-    } else {
-      setShowConsentDialog(true);
+    if (hasValidConsent(consent)) {
+      updatePostHogConsent(consent);
     }
-
-    setIsInitialized(true);
-  }, []);
+  }, [consent]);
 
   const contextValue: CookieContextValue = React.useMemo(
     () => ({
@@ -80,7 +80,7 @@ export const CookieProvider: React.FC<CookieProviderProps> = ({ children }) => {
     [consent, updateConsent, checkCanUseCookies, showConsentDialog],
   );
 
-  if (!isInitialized) {
+  if (!isHydrated) {
     return null;
   }
 
