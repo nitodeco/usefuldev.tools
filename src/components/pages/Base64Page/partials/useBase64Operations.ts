@@ -87,13 +87,7 @@ export const useBase64Operations = () => {
   };
 
   const base64ToBlob = (base64: string, mimeType: string = 'application/octet-stream'): Blob => {
-    const byteCharacters = atob(base64);
-    const byteNumbers = new Array(byteCharacters.length);
-
-    for (let i = 0; i < byteCharacters.length; i++) {
-      byteNumbers[i] = byteCharacters.charCodeAt(i);
-    }
-    const byteArray = new Uint8Array(byteNumbers);
+    const byteArray = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
 
     return new Blob([byteArray], { type: mimeType });
   };
@@ -291,7 +285,7 @@ export const useBase64Operations = () => {
   }, [inputText, inputType, mode, fileInfo, outputText, track]);
 
   useEffect(() => {
-    convert();
+    void convert();
   }, [convert]);
 
   const clearAll = () => {

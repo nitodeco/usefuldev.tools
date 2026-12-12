@@ -1,13 +1,11 @@
 'use client';
 
-import React from 'react';
-
 import { useTranslations } from 'next-intl';
-
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import React from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { FileUpload } from '@/components/molecules/FileUpload';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import type { Base64FileInfo, Base64InputType, Base64Mode } from '../types';
 
@@ -96,7 +94,7 @@ export const Base64InputSection: React.FC<Base64InputSectionProps> = ({
               value={inputText}
               onChange={(e) => onInputChange(e.target.value)}
               placeholder={mode === 'encode' ? t('encodePlaceholder') : t('decodePlaceholder')}
-              className='w-full min-h-32 p-3 border border-input bg-background rounded-md text-sm resize-vertical focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2'
+              className='resize-vertical min-h-32 w-full rounded-md border border-input bg-background p-3 text-sm focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none'
               disabled={isConverting}
             />
             {error && !isValid && <p className='text-sm text-destructive'>{error}</p>}

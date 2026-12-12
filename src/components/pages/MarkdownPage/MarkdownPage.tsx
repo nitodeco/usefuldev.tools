@@ -1,12 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
-
 import { RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import React, { useState } from 'react';
 
 import { Button } from '@/components/atoms/Button';
-
 import { copyToClipboard } from '@/lib/copy';
 
 import { InputSection } from './partials/InputSection';
@@ -34,17 +32,17 @@ export const MarkdownPage: React.FC = () => {
   const handleCopyMarkdown = () => {
     const textToCopy = mode === 'html-to-markdown' ? convertedOutput : markdownInput;
 
-    copyToClipboard(textToCopy, setCopiedMarkdown);
+    void copyToClipboard(textToCopy, setCopiedMarkdown);
   };
 
   const handleCopyHtml = () => {
     const textToCopy = mode === 'markdown-to-html' ? convertedOutput : htmlInput;
 
-    copyToClipboard(textToCopy, setCopiedHtml);
+    void copyToClipboard(textToCopy, setCopiedHtml);
   };
 
   return (
-    <div className='container mx-auto p-6 max-w-7xl space-y-8'>
+    <div className='container mx-auto max-w-7xl space-y-8 p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>
@@ -54,12 +52,12 @@ export const MarkdownPage: React.FC = () => {
         <MarkdownModeSelect mode={mode} handleModeChange={handleModeChange} />
 
         <Button variant='outline' onClick={clearAll} disabled={!markdownInput && !htmlInput}>
-          <RefreshCw className='h-4 w-4 mr-2' />
+          <RefreshCw className='mr-2 h-4 w-4' />
           {t('clearAll')}
         </Button>
       </div>
 
-      <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
+      <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
         {mode === 'markdown-to-html' ? (
           <>
             <InputSection

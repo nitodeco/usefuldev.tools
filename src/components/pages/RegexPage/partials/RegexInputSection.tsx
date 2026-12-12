@@ -1,6 +1,5 @@
-import React from 'react';
-
 import { useTranslations } from 'next-intl';
+import React from 'react';
 
 import { Input } from '@/components/ui/input';
 
@@ -34,7 +33,7 @@ export const RegexInputSection: React.FC<RegexInputSectionProps> = ({
           placeholder={t('regexPlaceholder')}
           value={regexPattern}
           onChange={(e) => onPatternChange(e.target.value)}
-          className='text-lg font-mono'
+          className='font-mono text-lg'
         />
         {error && (
           <div className='flex items-center gap-3'>

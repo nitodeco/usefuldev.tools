@@ -1,6 +1,5 @@
 import { Home } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
 import Link from 'next/link';
 
 import { Button } from '@/components/atoms/Button';
@@ -9,10 +8,10 @@ export default function NotFound() {
   const t = useTranslations('notFound');
 
   return (
-    <div className='container mx-auto max-w-4xl h-[90%] box-border'>
-      <div className='flex flex-col items-center justify-center space-y-6 min-h-full'>
-        <div className='text-center space-y-4'>
-          <h1 className='text-8xl font-bold text-muted-foreground/30 mb-4'>{t('title')}</h1>
+    <div className='container mx-auto box-border h-[90%] max-w-4xl'>
+      <div className='flex min-h-full flex-col items-center justify-center space-y-6'>
+        <div className='space-y-4 text-center'>
+          <h1 className='mb-4 text-8xl font-bold text-muted-foreground/30'>{t('title')}</h1>
           <div className='space-y-2'>
             <h2 className='text-2xl font-bold'>{t('subtitle')}</h2>
             <p className='text-muted-foreground'>{t('description')}</p>

@@ -1,13 +1,11 @@
-import React from 'react';
-
 import { useTranslations } from 'next-intl';
-
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import React from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { Switch } from '@/components/atoms/Switch';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-import { ConversionMode } from '../types';
+import type { ConversionMode } from '../types';
 
 interface UrlInputSectionProps {
   mode: ConversionMode;
@@ -71,7 +69,7 @@ export const UrlInputSection: React.FC<UrlInputSectionProps> = ({
           value={input}
           onChange={(e) => onInputChange(e.target.value)}
           placeholder={mode === 'encode' ? t('inputPlaceholder.encode') : t('inputPlaceholder.decode')}
-          className='w-full min-h-32 p-3 border border-input bg-background rounded-md text-sm resize-vertical focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2'
+          className='resize-vertical min-h-32 w-full rounded-md border border-input bg-background p-3 text-sm focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none'
         />
       </div>
     </div>

@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { decodeUrl, decodeUrlSpecialChars, encodeUrl, encodeUrlSpecialChars } from '@/lib/url-encoder';
 
-import { ConversionMode, ConversionResult, UrlOperationsResult } from '../types';
+import type { ConversionMode, ConversionResult, UrlOperationsResult } from '../types';
 
 export const useUrlOperations = () => {
   const { track } = useAnalytics();

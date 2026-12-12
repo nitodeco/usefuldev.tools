@@ -1,17 +1,15 @@
 'use client';
 
-import React from 'react';
-
 import { FileJson, FileText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import React from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { Switch } from '@/components/atoms/Switch';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-import { ConversionMode, ConversionOptions } from '../types';
+import type { ConversionMode, ConversionOptions } from '../types';
 
 interface CsvInputSectionProps {
   mode: ConversionMode;
@@ -104,10 +102,10 @@ export const CsvInputSection: React.FC<CsvInputSectionProps> = ({
             value={inputText}
             onChange={(e) => onInputChange(e.target.value)}
             placeholder={placeholder}
-            className='w-full h-64 p-4 font-mono text-sm rounded-md border bg-background resize-none focus:outline-none focus:ring-2 focus:ring-primary'
+            className='h-64 w-full resize-none rounded-md border bg-background p-4 font-mono text-sm focus:ring-2 focus:ring-primary focus:outline-none'
           />
         </div>
-        {error && <div className='p-3 rounded-md bg-destructive/10 text-destructive text-sm'>{error}</div>}
+        {error && <div className='rounded-md bg-destructive/10 p-3 text-sm text-destructive'>{error}</div>}
       </CardContent>
     </Card>
   );

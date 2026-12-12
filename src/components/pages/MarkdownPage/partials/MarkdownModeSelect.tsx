@@ -1,10 +1,9 @@
-import React from 'react';
-
 import { useTranslations } from 'next-intl';
+import React from 'react';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-import { ConversionMode } from '../types';
+import type { ConversionMode } from '../types';
 
 export type Props = {
   mode: ConversionMode;

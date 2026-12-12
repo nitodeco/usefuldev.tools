@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 import { Switch as ShadcnSwitch } from '@/components/ui/switch';
-
 import { cn } from '@/lib/utils';
 
 type SwitchProps = React.ComponentProps<typeof ShadcnSwitch> & {

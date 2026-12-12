@@ -1,6 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
-
 import { Geist, Geist_Mono } from 'next/font/google';
 import { cookies } from 'next/headers';
 
@@ -9,7 +8,6 @@ import { CookieConsent } from '@/components/organisms/CookieConsent';
 import { Footer } from '@/components/organisms/Footer';
 import { Sidebar } from '@/components/organisms/Sidebar';
 import { RootProvider } from '@/components/providers/RootProvider';
-
 import { generatePageMetadata } from '@/lib/metadata';
 
 import './globals.css';
@@ -46,7 +44,7 @@ export default async function RootLayout({
               <ThemeToggle />
             </div>
             <Sidebar defaultOpen={defaultSidebarOpen}>
-              <div className='flex flex-col flex-1'>
+              <div className='flex flex-1 flex-col'>
                 <div className='flex-1 p-6'>{children}</div>
                 <Footer />
               </div>

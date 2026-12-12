@@ -1,10 +1,8 @@
-import React from 'react';
-
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import React from 'react';
 
 import { Badge } from '@/components/ui/badge';
-
 import { cn } from '@/lib/utils';
 
 interface JsonValidationBadgeProps {
@@ -29,12 +27,12 @@ export const JsonValidationBadge: React.FC<JsonValidationBadgeProps> = ({ isVali
     >
       {isValid ? (
         <>
-          <CheckCircle2 className='h-3 w-3 mr-1' />
+          <CheckCircle2 className='mr-1 h-3 w-3' />
           {t('validJson')}
         </>
       ) : (
         <>
-          <AlertCircle className='h-3 w-3 mr-1' />
+          <AlertCircle className='mr-1 h-3 w-3' />
           {t('invalidJson')}
         </>
       )}

@@ -1,9 +1,7 @@
+import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 
-import { useTranslations } from 'next-intl';
-
 import { Badge } from '@/components/ui/badge';
-
 import { type FilterCategory, filterOptions, pages } from '@/config/pages';
 import { useAnalytics } from '@/hooks/use-analytics';
 
@@ -38,10 +36,10 @@ export const HomePage: React.FC = () => {
     <div className='space-y-8'>
       <HomePageHero />
 
-      <div className='max-w-2xl mx-auto space-y-4'>
+      <div className='mx-auto max-w-2xl space-y-4'>
         <ToolSearch searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
-        <div className='flex flex-wrap gap-2 justify-center'>
+        <div className='flex flex-wrap justify-center gap-2'>
           {filterOptions.map((filter) => (
             <Badge
               key={filter}
@@ -62,13 +60,13 @@ export const HomePage: React.FC = () => {
 
       <div className='space-y-4'>
         {filteredPages.length > 0 ? (
-          <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 auto-rows-fr'>
+          <div className='grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'>
             {filteredPages.map((page) => {
               return <ToolCard key={page.key} page={page} />;
             })}
           </div>
         ) : (
-          <div className='text-center py-8'>
+          <div className='py-8 text-center'>
             <p className='text-muted-foreground'>{t('search.noResults')}</p>
           </div>
         )}

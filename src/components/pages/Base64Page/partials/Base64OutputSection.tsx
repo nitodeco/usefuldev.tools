@@ -1,15 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
-
 import { Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-import { Badge } from '@/components/ui/badge';
+import React, { useState } from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { CopyButton } from '@/components/molecules/CopyButton';
-
+import { Badge } from '@/components/ui/badge';
 import { copyToClipboard } from '@/lib/copy';
 
 import type { Base64FileInfo, Base64InputType, Base64Mode } from '../types';
@@ -59,7 +56,7 @@ export const Base64OutputSection: React.FC<Base64OutputSectionProps> = ({
       {outputText && isValid && (
         <div className='space-y-3'>
           {isFileMode && mode === 'encode' && (
-            <div className='p-3 rounded-lg border bg-blue-50 dark:bg-blue-950/20'>
+            <div className='rounded-lg border bg-blue-50 p-3 dark:bg-blue-950/20'>
               <div className='flex items-center gap-2 text-sm text-blue-700 dark:text-blue-300'>
                 <Badge variant='secondary'>{t('output.fileEncoded')}</Badge>
                 <span>
@@ -71,9 +68,9 @@ export const Base64OutputSection: React.FC<Base64OutputSectionProps> = ({
             </div>
           )}
 
-          <div className='relative p-4 rounded-lg border bg-muted/50 group overflow-hidden'>
+          <div className='group relative overflow-hidden rounded-lg border bg-muted/50 p-4'>
             {showFullOutput ? (
-              <pre className='text-sm font-mono whitespace-pre-wrap break-words word-break-break-all pr-12 w-full overflow-x-auto'>
+              <pre className='word-break-break-all w-full overflow-x-auto pr-12 font-mono text-sm break-words whitespace-pre-wrap'>
                 {outputText}
               </pre>
             ) : (
@@ -81,7 +78,7 @@ export const Base64OutputSection: React.FC<Base64OutputSectionProps> = ({
                 <div className='text-sm text-muted-foreground'>
                   {t('output.base64Output', { count: outputText.length.toLocaleString() })}
                 </div>
-                <pre className='text-sm font-mono whitespace-pre-wrap break-words word-break-break-all pr-12 w-full overflow-x-auto'>
+                <pre className='word-break-break-all w-full overflow-x-auto pr-12 font-mono text-sm break-words whitespace-pre-wrap'>
                   {outputText.substring(0, 500)}...
                 </pre>
                 <div className='text-xs text-muted-foreground'>{t('output.outputTruncated')}</div>
@@ -99,7 +96,7 @@ export const Base64OutputSection: React.FC<Base64OutputSectionProps> = ({
           </div>
 
           {mode === 'decode' && fileInfo && (
-            <div className='p-3 rounded-lg border bg-green-50 dark:bg-green-950/20'>
+            <div className='rounded-lg border bg-green-50 p-3 dark:bg-green-950/20'>
               <div className='text-sm text-green-700 dark:text-green-300'>
                 <Badge variant='secondary' className='mr-2'>
                   {t('output.readyForDownload')}
@@ -112,7 +109,7 @@ export const Base64OutputSection: React.FC<Base64OutputSectionProps> = ({
       )}
 
       {error && !isValid && (
-        <div className='p-4 rounded-lg border border-destructive/20 bg-destructive/5'>
+        <div className='rounded-lg border border-destructive/20 bg-destructive/5 p-4'>
           <p className='text-sm text-destructive'>{error}</p>
         </div>
       )}

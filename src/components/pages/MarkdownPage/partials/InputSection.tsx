@@ -22,7 +22,7 @@ export const InputSection: React.FC<Props> = ({ value, onChange, placeholder, la
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className='w-full h-96 px-3 py-2 border rounded-lg resize-none font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary'
+        className='h-96 w-full resize-none rounded-lg border px-3 py-2 font-mono text-sm focus:ring-2 focus:ring-primary focus:outline-none'
       />
     </div>
   );
