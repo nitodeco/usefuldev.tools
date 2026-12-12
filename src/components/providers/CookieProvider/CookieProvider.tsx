@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
+import type { CookieConsentState } from '@/lib/cookies';
 import {
-  CookieConsentState,
   canUseCookies,
   getCookieConsent,
   getDefaultConsentState,

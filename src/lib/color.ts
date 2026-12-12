@@ -15,7 +15,7 @@ export const round = (x: number, digits = 4) => {
 export function hexToRgba(hex: string): RGBA {
   try {
     const color = chroma(hex);
-    const [r, g, b, a = 1] = color.rgba();
+    const [r, g, b, a] = color.rgba();
 
     return { r: Math.round(r), g: Math.round(g), b: Math.round(b), a: round(a, 4) };
   } catch (_error) {

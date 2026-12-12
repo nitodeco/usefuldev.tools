@@ -40,12 +40,12 @@ export const useRegexValidation = (): UseRegexValidationReturn => {
 
           if (!partialMatch) {
             matchResult = 'none';
-            charMatches = new Array(testStr.length).fill(false);
+            charMatches = Array.from({ length: testStr.length }, () => false);
           } else {
             const globalRegex = new RegExp(pattern, 'g');
             const matches = Array.from(testStr.matchAll(globalRegex));
 
-            charMatches = new Array(testStr.length).fill(false);
+            charMatches = Array.from({ length: testStr.length }, () => false);
 
             for (const match of matches) {
               if (match.index !== undefined) {

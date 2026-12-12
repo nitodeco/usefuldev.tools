@@ -1,12 +1,10 @@
+import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 
-import { useTranslations } from 'next-intl';
-
 import { CopyButton } from '@/components/molecules/CopyButton';
-
 import { copyToClipboard } from '@/lib/copy';
 
-import { UrlOperationsResult } from '../types';
+import type { UrlOperationsResult } from '../types';
 
 interface UrlOutputSectionProps {
   result: UrlOperationsResult;
@@ -30,8 +28,8 @@ export const UrlOutputSection: React.FC<UrlOutputSectionProps> = ({ result }) =>
 
       {result.result.output && result.result.isValid && (
         <div className='space-y-3'>
-          <div className='relative p-4 rounded-lg border bg-muted/50 group overflow-hidden'>
-            <pre className='text-sm font-mono whitespace-pre-wrap break-words word-break-break-all pr-12 w-full overflow-x-auto'>
+          <div className='group relative overflow-hidden rounded-lg border bg-muted/50 p-4'>
+            <pre className='word-break-break-all w-full overflow-x-auto pr-12 font-mono text-sm break-words whitespace-pre-wrap'>
               {result.result.output}
             </pre>
 
@@ -49,7 +47,7 @@ export const UrlOutputSection: React.FC<UrlOutputSectionProps> = ({ result }) =>
       )}
 
       {result.result.error && !result.result.isValid && (
-        <div className='p-4 rounded-lg border border-destructive/20 bg-destructive/5'>
+        <div className='rounded-lg border border-destructive/20 bg-destructive/5 p-4'>
           <p className='text-sm text-destructive'>{result.result.error}</p>
         </div>
       )}

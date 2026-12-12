@@ -1,16 +1,13 @@
 'use client';
 
-import * as React from 'react';
-
 import { Cookie } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import * as React from 'react';
 
 import { useCookieConsent } from '@/components/providers/CookieProvider';
-
-import { CookieConsentState } from '@/lib/cookies';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import type { CookieConsentState } from '@/lib/cookies';
 import { cn } from '@/lib/utils';
 
 interface CookieConsentProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -90,7 +87,7 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (variant === 'default') {
       return (
         <div {...commonWrapperProps}>
-          <Card className='m-3 shadow-lg border-2'>
+          <Card className='m-3 border-2 shadow-lg'>
             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
               <CardTitle className='text-lg'>{t('title')}</CardTitle>
               <Cookie className='h-5 w-5' />
@@ -101,7 +98,7 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
               <button
                 type='button'
                 onClick={() => window.open('/privacy-policy', '_blank')}
-                className='text-xs text-primary underline underline-offset-4 hover:no-underline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded'
+                className='rounded text-xs text-primary underline underline-offset-4 hover:no-underline focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none'
                 aria-label={t('learnMore')}
               >
                 {t('learnMore')}
@@ -128,7 +125,7 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (variant === 'small') {
       return (
         <div {...commonWrapperProps}>
-          <Card className='m-3 shadow-lg border-2'>
+          <Card className='m-3 border-2 shadow-lg'>
             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
               <CardTitle className='text-base'>{t('title')}</CardTitle>
               <Cookie className='h-4 w-4' />
@@ -158,20 +155,20 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (variant === 'mini') {
       return (
         <div {...commonWrapperProps}>
-          <Card className='mx-3 p-0 py-3 shadow-lg border-2'>
-            <CardContent className='sm:flex grid gap-4 p-0 px-3.5'>
-              <CardDescription className='text-xs sm:text-sm flex-1'>{t('descriptionShort')}</CardDescription>
-              <div className='flex items-center gap-2 justify-end sm:gap-3'>
+          <Card className='mx-3 border-2 p-0 py-3 shadow-lg'>
+            <CardContent className='grid gap-4 p-0 px-3.5 sm:flex'>
+              <CardDescription className='flex-1 text-xs sm:text-sm'>{t('descriptionShort')}</CardDescription>
+              <div className='flex items-center justify-end gap-2 sm:gap-3'>
                 <Button
                   onClick={handleDecline}
                   size='sm'
                   variant='outline'
-                  className='text-xs h-7'
+                  className='h-7 text-xs'
                   aria-label={t('decline')}
                 >
                   {t('decline')}
                 </Button>
-                <Button onClick={handleAccept} size='sm' className='text-xs h-7' aria-label={t('accept')}>
+                <Button onClick={handleAccept} size='sm' className='h-7 text-xs' aria-label={t('accept')}>
                   {t('accept')}
                 </Button>
               </div>

@@ -1,12 +1,10 @@
 'use client';
 
-import React, { type ReactNode } from 'react';
-
 import { Wrench } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import posthog from 'posthog-js';
-
-import { useRouter } from 'next/navigation';
+import React, { type ReactNode } from 'react';
 
 import {
   SidebarContent,
@@ -21,7 +19,6 @@ import {
   SidebarProvider,
   useSidebar,
 } from '@/components/ui/sidebar';
-
 import { pages } from '@/config/pages';
 
 type Props = {
@@ -31,23 +28,17 @@ type Props = {
 
 export const Sidebar: React.FC<Props> = ({ children, defaultOpen = true }) => {
   const t = useTranslations();
-  const router = useRouter();
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <SidebarPrimitive collapsible='icon' className='group'>
         <SidebarHeader className='border-b border-sidebar-border p-4'>
-          <div
-            className='flex items-center gap-2 hover:cursor-pointer'
-            onClick={() => {
-              router.push('/');
-            }}
-          >
+          <Link href='/' aria-label={t('sidebar.appName')} className='flex items-center gap-2'>
             <Wrench className='h-5 w-5' />
-            <h2 className='text-lg font-semibold truncate group-data-[collapsible=icon]:hidden'>
+            <h2 className='truncate text-lg font-semibold group-data-[collapsible=icon]:hidden'>
               {t('sidebar.appName')}
             </h2>
-          </div>
+          </Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -76,7 +67,7 @@ export const Sidebar: React.FC<Props> = ({ children, defaultOpen = true }) => {
         </SidebarContent>
         <SidebarBorderToggle />
       </SidebarPrimitive>
-      <main className='flex-1 flex flex-col min-h-screen'>{children}</main>
+      <main className='flex min-h-screen flex-1 flex-col'>{children}</main>
     </SidebarProvider>
   );
 };
@@ -85,18 +76,11 @@ const SidebarBorderToggle = () => {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <div
-      className='absolute right-0 top-0 h-full w-1 cursor-col-resize bg-transparent hover:bg-border/50 transition-colors'
+    <button
+      type='button'
+      className='absolute top-0 right-0 h-full w-1 cursor-col-resize bg-transparent transition-colors hover:bg-border/50'
       onClick={toggleSidebar}
-      role='button'
-      tabIndex={0}
       aria-label='Toggle sidebar'
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleSidebar();
-        }
-      }}
     />
   );
 };

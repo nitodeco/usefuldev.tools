@@ -22,35 +22,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          version: 10.13.1
-          run_install: |
-            - recursive: true
-              args: [--frozen-lockfile]
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22.16.0
-          cache: 'pnpm'
-
-      - name: Build
-        id: turbo
-        run: |
-          set +e
-          pnpm build
-          echo "exit_code=$?" >> $GITHUB_OUTPUT
-        continue-on-error: true
-
-      - name: Run ESLint
-        run: pnpm lint
-
-      - name: Run Vitest
-        continue-on-error: true
-        if: always()
-        run: pnpm test
-
-      - name: Fail job if build failed
-        if: ${{ steps.turbo.outputs.exit_code != '0' }}
-        run: exit 1
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run test
+      - run: bun run build

@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 
 import { useCookieConsent } from '@/components/providers/CookieProvider';
-
 import { trackEvent } from '@/lib/cookies';
 
 export interface AnalyticsHook {

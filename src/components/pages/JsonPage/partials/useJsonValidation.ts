@@ -6,6 +6,22 @@ import type { JsonFormattingOptions, JsonValidationResult, UseJsonValidationRetu
 
 const VALIDATION_DELAY = 300;
 
+const sortObjectKeys = (value: unknown): unknown => {
+  if (Array.isArray(value)) {
+    return value.map((item) => sortObjectKeys(item));
+  }
+
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  return Object.fromEntries(
+    Object.entries(value)
+      .sort(([firstKey], [secondKey]) => (firstKey < secondKey ? -1 : firstKey > secondKey ? 1 : 0))
+      .map(([key, nestedValue]) => [key, sortObjectKeys(nestedValue)]),
+  );
+};
+
 export const useJsonValidation = (): UseJsonValidationReturn => {
   const { track } = useAnalytics();
   const [jsonInput, setJsonInput] = useState<string>('');
@@ -19,26 +35,6 @@ export const useJsonValidation = (): UseJsonValidationReturn => {
     formattedJson: '',
     parsedObject: null,
   });
-
-  const sortObjectKeys = useCallback((obj: unknown): unknown => {
-    if (Array.isArray(obj)) {
-      return obj.map(sortObjectKeys);
-    }
-
-    if (obj !== null && typeof obj === 'object') {
-      const sortedKeys = Object.keys(obj).sort();
-      const sortedObj: Record<string, unknown> = {};
-
-      for (const key of sortedKeys) {
-        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
-        sortedObj[key] = sortObjectKeys((obj as Record<string, unknown>)[key]);
-      }
-
-      return sortedObj;
-    }
-
-    return obj;
-  }, []);
 
   const validateAndFormatJson = useCallback(
     (input: string, options: JsonFormattingOptions) => {
@@ -97,7 +93,7 @@ export const useJsonValidation = (): UseJsonValidationReturn => {
         });
       }
     },
-    [sortObjectKeys, track],
+    [track],
   );
 
   const formatJson = useCallback(() => {

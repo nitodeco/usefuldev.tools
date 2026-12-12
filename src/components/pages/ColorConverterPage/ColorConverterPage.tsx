@@ -1,22 +1,17 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-
 import { useTranslations } from 'next-intl';
-
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { ColorWheel } from '@/components/molecules/ColorPicker';
 import { CopyButton } from '@/components/molecules/CopyButton';
-
+import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { HSL, OKLCH, RGBA } from '@/lib/color';
 import {
-  HSL,
-  OKLCH,
-  RGBA,
   formatHSL,
   formatOKLCH,
   formatRGB,
@@ -34,9 +29,7 @@ import { copyToClipboard } from '@/lib/copy';
 type PickerModel = 'hsl' | 'oklch' | 'rgb';
 
 export const ColorConverterPage: React.FC = () => {
-  const t = useTranslations();
-  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
-  const tx = (k: string) => (t as unknown as (k: string) => string)(k);
+  const tx = useTranslations();
 
   const [model, setModel] = useState<PickerModel>('hsl');
   const [hue, setHue] = useState<number>(200);
@@ -98,14 +91,14 @@ export const ColorConverterPage: React.FC = () => {
   const hexInputRef = useRef<HTMLInputElement | null>(null);
 
   return (
-    <div className='container mx-auto p-6 max-w-6xl space-y-8'>
+    <div className='container mx-auto max-w-6xl space-y-8 p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{tx('tools.color.title')}</h1>
         <p className='text-muted-foreground'>{tx('tools.color.description')}</p>
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-        <Card className='p-4 space-y-4'>
+      <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+        <Card className='space-y-4 p-4'>
           <div className='flex items-center justify-between gap-3'>
             <div className='flex items-center gap-3'>
               <Badge variant='secondary'>{tx('tools.color.model.label')}</Badge>
@@ -143,7 +136,7 @@ export const ColorConverterPage: React.FC = () => {
             />
 
             {model === 'hsl' && (
-              <div className='w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
+              <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2'>
                 <ChannelControl
                   label={tx('tools.color.channels.saturation')}
                   value={hsl.s}
@@ -163,7 +156,7 @@ export const ColorConverterPage: React.FC = () => {
               </div>
             )}
             {model === 'oklch' && (
-              <div className='w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
+              <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2'>
                 <ChannelControl
                   label={tx('tools.color.channels.luminance')}
                   value={oklch.l * 100}
@@ -183,7 +176,7 @@ export const ColorConverterPage: React.FC = () => {
               </div>
             )}
             {model === 'rgb' && (
-              <div className='w-full grid grid-cols-1 sm:grid-cols-3 gap-4'>
+              <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-3'>
                 <ChannelControl
                   label={tx('tools.color.channels.red')}
                   value={rgb.r}
@@ -256,7 +249,7 @@ export const ColorConverterPage: React.FC = () => {
             <div className='w-full space-y-3'>
               <div className='text-sm font-medium'>{tx('tools.color.direct.title')}</div>
               {model === 'hsl' && (
-                <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
+                <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
                   <NumberField
                     label={tx('tools.color.channels.hue')}
                     value={hsl.h}
@@ -284,7 +277,7 @@ export const ColorConverterPage: React.FC = () => {
                 </div>
               )}
               {model === 'oklch' && (
-                <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
+                <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
                   <NumberField
                     label={tx('tools.color.channels.luminance')}
                     value={oklch.l}
@@ -312,7 +305,7 @@ export const ColorConverterPage: React.FC = () => {
                 </div>
               )}
               {model === 'rgb' && (
-                <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
+                <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
                   <NumberField
                     label={tx('tools.color.channels.red')}
                     value={rgb.r}
@@ -343,9 +336,9 @@ export const ColorConverterPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card className={`p-4 space-y-4 transition-colors ${textContrastClass}`} style={{ backgroundColor: asRGBA }}>
+        <Card className={`space-y-4 p-4 transition-colors ${textContrastClass}`} style={{ backgroundColor: asRGBA }}>
           {showOklchWarning && (
-            <div className='p-3 rounded-md border border-amber-300 bg-amber-50 text-amber-900 text-sm'>
+            <div className='rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900'>
               {tx('tools.color.warnings.oklchClipped')}
             </div>
           )}
@@ -420,11 +413,11 @@ const FormatRow: React.FC<{ label: string; value: string; onCopy: () => void; co
   onCopy,
   copied,
 }) => (
-  <div className='flex items-center gap-3 p-3 rounded-lg border backdrop-blur bg-white/70 dark:bg-black/30 border-white/40 dark:border-white/20'>
+  <div className='flex items-center gap-3 rounded-lg border border-white/40 bg-white/70 p-3 backdrop-blur dark:border-white/20 dark:bg-black/30'>
     <Badge variant='secondary' className='text-xs'>
       {label}
     </Badge>
-    <code className='font-mono text-sm flex-1 break-all'>{value}</code>
+    <code className='flex-1 font-mono text-sm break-all'>{value}</code>
     <CopyButton value={value} onCopy={onCopy} copied={copied} />
   </div>
 );

@@ -1,12 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-
 import Papa from 'papaparse';
+import { useCallback, useEffect, useState } from 'react';
 
 import { useAnalytics } from '@/hooks/use-analytics';
 
-import { ConversionMode, ConversionOptions } from '../types';
+import type { ConversionMode, ConversionOptions } from '../types';
 
 export const useCsvOperations = () => {
   const { track } = useAnalytics();

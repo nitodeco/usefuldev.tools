@@ -1,10 +1,10 @@
+import type { LucideIcon } from 'lucide-react';
 import {
   BracesIcon,
   CodeIcon,
   FingerprintIcon,
   HashIcon,
   LinkIcon,
-  LucideIcon,
   RectangleEllipsisIcon,
   RegexIcon,
   ShieldIcon,

@@ -10,15 +10,11 @@ const turndownService = new TurndownService({
   emDelimiter: '_',
 });
 
-marked.use({
-  async: false,
-});
-
 export const markdownToHtml = (markdown: string): string => {
   if (!markdown) return '';
 
   try {
-    const html = marked(markdown).toString();
+    const html = marked(markdown, { async: false });
 
     if (typeof window !== 'undefined') {
       return DOMPurify.sanitize(html);

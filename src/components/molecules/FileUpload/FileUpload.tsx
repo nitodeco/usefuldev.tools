@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
-
 import { File, Upload } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import React, { useRef } from 'react';
 
 import type { FileInfo } from '@/types/file';
 
@@ -89,8 +88,8 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       <div
         onDrop={handleDrop}
         onDragOver={handleDragOver}
-        className={`w-full min-h-32 p-6 border-2 border-dashed border-input bg-background rounded-md text-center cursor-pointer hover:border-ring transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${
-          disabled ? 'opacity-50 cursor-not-allowed' : ''
+        className={`min-h-32 w-full cursor-pointer rounded-md border-2 border-dashed border-input bg-background p-6 text-center transition-colors hover:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none ${
+          disabled ? 'cursor-not-allowed opacity-50' : ''
         } ${className}`}
         onClick={openFileDialog}
         role='button'
@@ -128,7 +127,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       </div>
 
       {showInfo && fileInfo && (
-        <div className='text-xs text-muted-foreground space-y-1'>
+        <div className='space-y-1 text-xs text-muted-foreground'>
           <p>
             <strong>{t('fileInfo.name')}:</strong> {fileInfo.name} <strong>{t('fileInfo.size')}:</strong>{' '}
             {fileSizeFormatter(fileInfo.size)} <strong>{t('fileInfo.type')}:</strong>{' '}

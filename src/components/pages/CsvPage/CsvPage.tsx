@@ -1,8 +1,7 @@
 'use client';
 
-import React from 'react';
-
 import { useTranslations } from 'next-intl';
+import React from 'react';
 
 import { CsvInputSection } from './partials/CsvInputSection';
 import { CsvOutputSection } from './partials/CsvOutputSection';
@@ -14,7 +13,7 @@ export const CsvPage: React.FC = () => {
     useCsvOperations();
 
   return (
-    <div className='container mx-auto p-6 max-w-4xl space-y-8'>
+    <div className='container mx-auto max-w-4xl space-y-8 p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>

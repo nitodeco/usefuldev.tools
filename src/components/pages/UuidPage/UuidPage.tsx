@@ -1,20 +1,17 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-
 import { useTranslations } from 'next-intl';
+import React, { useEffect, useEffectEvent, useState } from 'react';
 import { v1 as uuidv1, v6 as uuidv6, v7 as uuidv7 } from 'uuid';
-
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import { Button } from '@/components/atoms/Button';
 import { CopyButton } from '@/components/molecules/CopyButton';
-
+import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { copyToClipboard } from '@/lib/copy';
 
-import { UuidVersion } from './types';
+import type { UuidVersion } from './types';
 
 export const UuidPage: React.FC = () => {
   const t = useTranslations('tools.uuid');
@@ -50,9 +47,10 @@ export const UuidPage: React.FC = () => {
     });
   };
 
+  const generateInitialUuid = useEffectEvent(handleGenerate);
+
   useEffect(() => {
-    handleGenerate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    generateInitialUuid();
   }, []);
 
   const uuidVersions: { value: UuidVersion; label: string }[] = [
@@ -63,7 +61,7 @@ export const UuidPage: React.FC = () => {
   ];
 
   return (
-    <div className='container mx-auto p-6 max-w-4xl space-y-8'>
+    <div className='container mx-auto max-w-4xl space-y-8 p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>
@@ -90,11 +88,11 @@ export const UuidPage: React.FC = () => {
         </div>
 
         {generatedUuid && (
-          <div className='flex items-center gap-3 p-6 rounded-lg border'>
+          <div className='flex items-center gap-3 rounded-lg border p-6'>
             <Badge variant='secondary' className='text-sm'>
               {selectedVersion.toUpperCase()}
             </Badge>
-            <code className='text-lg font-mono flex-1 break-all'>{generatedUuid}</code>
+            <code className='flex-1 font-mono text-lg break-all'>{generatedUuid}</code>
             <CopyButton
               value={generatedUuid}
               onCopy={() => copyToClipboard(generatedUuid, setCopied)}

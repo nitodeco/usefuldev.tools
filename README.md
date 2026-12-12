@@ -1,15 +1,15 @@
 <div align="center">
   <img src="public/favicon-192.png" alt="Useful Dev Tools Logo" width="120" height="120">
-  
+
 # Useful Dev Tools
-  
-  **A collection of useful, client-side tools for developers**
-  
-  [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-  [![Next.js](https://img.shields.io/badge/Next.js-15.4.4-black.svg)](https://nextjs.org/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue.svg)](https://www.typescriptlang.org/)
-  
-  [🌐 Live Demo](https://usefuldev.tools) | [📱 Report Bug](https://github.com/nitodeco/usefuldev.tools/issues) | [✨ Request Feature](https://github.com/nitodeco/usefuldev.tools/issues)
+
+**A collection of useful, client-side tools for developers**
+
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.1-black.svg)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue.svg)](https://www.typescriptlang.org/)
+
+[🌐 Live Demo](https://usefuldev.tools) | [📱 Report Bug](https://github.com/nitodeco/usefuldev.tools/issues) | [✨ Request Feature](https://github.com/nitodeco/usefuldev.tools/issues)
 </div>
 
 ## 🚀 Features
@@ -30,23 +30,23 @@ Useful Dev Tools provides a comprehensive suite of developer utilities, all runn
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js 15.4.4](https://nextjs.org/) with App Router
-- **Language**: [TypeScript 5.8.3](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS 4.1.11](https://tailwindcss.com/)
+- **Framework**: [Next.js 16.5.1](https://nextjs.org/) with App Router
+- **Language**: [TypeScript 7.0.2](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS 4.3.5](https://tailwindcss.com/)
 - **UI Components**: [Shadcn/ui](https://ui.shadcn.com/) + Custom components
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Internationalization**: [next-intl](https://next-intl-docs.vercel.app/)
 - **Theme**: [next-themes](https://github.com/pacocoursey/next-themes) (Dark/Light mode)
 - **Testing**: [Vitest](https://vitest.dev/)
-- **Linting**: [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
-- **Package Manager**: [pnpm](https://pnpm.io/)
+- **Linting**: [Oxlint](https://oxc.rs/docs/guide/usage/linter) + [Oxfmt](https://oxc.rs/docs/guide/usage/formatter)
+- **Package Manager**: [Bun](https://bun.sh/)
 
 ## 📦 Installation
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) version 18 or higher (latest LTS recommended)
-- [pnpm](https://pnpm.io/) package manager (recommended)
+- [Node.js](https://nodejs.org/) version specified in `.nvmrc`
+- [Bun](https://bun.sh/) package manager (recommended)
 
 ### Getting Started
 
@@ -60,13 +60,13 @@ Useful Dev Tools provides a comprehensive suite of developer utilities, all runn
 2. **Install dependencies**
 
    ```bash
-   pnpm install
+   bun install --frozen-lockfile
    ```
 
 3. **Start the development server**
 
    ```bash
-   pnpm dev
+   bun run dev
    ```
 
 4. **Open your browser**
@@ -99,23 +99,25 @@ usefuldev.tools/
 
 ## 🚀 Available Scripts
 
-- `pnpm dev` - Start development server with Turbopack
-- `pnpm build` - Build the application for production
-- `pnpm start` - Start the production server
-- `pnpm lint` - Run ESLint
-- `pnpm lint:fix` - Run ESLint with auto-fix
-- `pnpm format` - Format code with Prettier
-- `pnpm test` - Run tests with Vitest
-- `pnpm test:watch` - Run tests in watch mode
-- `pnpm reset` - Clean install (removes node_modules, .next, dist)
+- `bun run dev` - Start development server with Turbopack
+- `bun run build` - Build the application for production
+- `bun run start` - Start the production server
+- `bun run lint` - Run Oxlint
+- `bun run lint:fix` - Run Oxlint with auto-fix
+- `bun run format` - Format code with Oxfmt
+- `bun run check` - Check lint and formatting
+- `bun run check:fix` - Fix lint issues and format files
+- `bun run test` - Run tests with Vitest
+- `bun run test:watch` - Run tests in watch mode
+- `bun run reset` - Clean install (removes node_modules, .next, dist)
 
 ## 🔧 Development
 
 ### Code Quality
 
-- **ESLint** with Next.js, TypeScript, and Tailwind CSS rules
-- **Prettier** for consistent code formatting
-- **Husky** for Git hooks
+- **Oxlint** with Next.js, TypeScript, and accessibility rules
+- **Oxfmt** for formatting and Tailwind class sorting
+- **Lefthook** for Git hooks
 - **Commitlint** for enforcing conventional commit messages
 
 ### Testing
@@ -135,7 +137,7 @@ Translation files are located in `src/messages/`. Contributions are welcome!
 
 ## 🌐 Deployment
 
-The application is designed to be deployed as a static site and can be hosted on any static hosting service. Although I recommend using [Vercel](https://vercel.com/) for its ease of use and integration with the Next.js ecosystem.
+Build with `bun run build` and run the Next.js server with `bun run start` on port 3000.
 
 ## 🤝 Contributing
 

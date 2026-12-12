@@ -19,7 +19,7 @@ export const OutputSection: React.FC<Props> = ({ value, label, onCopy, copied })
       <textarea
         value={value}
         readOnly
-        className='w-full h-96 px-3 py-2 border rounded-lg resize-none font-mono text-sm bg-muted/50'
+        className='h-96 w-full resize-none rounded-lg border bg-muted/50 px-3 py-2 font-mono text-sm'
       />
     </div>
   );

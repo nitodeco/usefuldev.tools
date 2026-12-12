@@ -1,6 +1,5 @@
-import React from 'react';
-
 import { useTranslations } from 'next-intl';
+import React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -49,7 +48,7 @@ export const JsonInputSection: React.FC<JsonInputSectionProps> = ({
             placeholder={t('jsonPlaceholder')}
             value={jsonInput}
             onChange={(e) => onInputChange(e.target.value)}
-            className='w-full h-64 min-h-[200px] resize-y border-0 bg-transparent font-mono text-sm focus:outline-none focus:ring-0'
+            className='h-64 min-h-[200px] w-full resize-y border-0 bg-transparent font-mono text-sm focus:ring-0 focus:outline-none'
             style={{ resize: 'vertical' }}
           />
         </Card>

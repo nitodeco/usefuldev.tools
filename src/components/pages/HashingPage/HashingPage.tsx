@@ -1,23 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
-
 import bcrypt from 'bcryptjs';
 import CryptoJS from 'crypto-js';
 import { useTranslations } from 'next-intl';
+import React, { useState } from 'react';
 import xxhash from 'xxhash-wasm';
-
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import { Button } from '@/components/atoms/Button';
 import { CopyButton } from '@/components/molecules/CopyButton';
-
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { copyToClipboard } from '@/lib/copy';
 
-import { HashAlgorithm } from './types';
+import type { HashAlgorithm } from './types';
 
 export const HashingPage: React.FC = () => {
   const t = useTranslations('tools.hash');
@@ -96,7 +93,7 @@ export const HashingPage: React.FC = () => {
   };
 
   return (
-    <div className='container mx-auto p-6 max-w-4xl space-y-8'>
+    <div className='container mx-auto max-w-4xl space-y-8 p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>
@@ -137,12 +134,12 @@ export const HashingPage: React.FC = () => {
 
         {hashedValue && (
           <div>
-            <h2 className='text-xl font-semibold mb-3'>{t('result')}</h2>
-            <div className='flex items-center gap-3 p-6 rounded-lg border'>
+            <h2 className='mb-3 text-xl font-semibold'>{t('result')}</h2>
+            <div className='flex items-center gap-3 rounded-lg border p-6'>
               <Badge variant='secondary' className='text-sm'>
                 {usedAlgorithm.toUpperCase()}
               </Badge>
-              <code className='text-lg font-mono flex-1 break-all'>{hashedValue}</code>
+              <code className='flex-1 font-mono text-lg break-all'>{hashedValue}</code>
               <CopyButton value={hashedValue} onCopy={() => copyToClipboard(hashedValue, setCopied)} copied={copied} />
             </div>
           </div>

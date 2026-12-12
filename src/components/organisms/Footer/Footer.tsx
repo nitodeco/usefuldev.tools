@@ -1,21 +1,19 @@
 'use client';
 
-import React from 'react';
-
 import { ShieldIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { siBuymeacoffee, siGithub } from 'simple-icons';
-
 import Link from 'next/link';
+import React from 'react';
+import { siBuymeacoffee, siGithub } from 'simple-icons';
 
 export const Footer: React.FC = () => {
   const t = useTranslations('footer');
-  const currentYear = new Date().getFullYear();
+  const [currentYear] = React.useState(() => new Date().getFullYear());
 
   return (
     <footer className='bg-transparent py-4'>
       <div className='container mx-auto px-4'>
-        <div className='flex flex-col sm:flex-row items-center justify-between gap-4'>
+        <div className='flex flex-col items-center justify-between gap-4 sm:flex-row'>
           <div className='flex items-center gap-4'>
             <Link
               href='/privacy-policy'

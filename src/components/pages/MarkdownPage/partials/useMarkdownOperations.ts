@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { htmlToMarkdown, markdownToHtml } from '@/lib/markdown';
 
-import { ConversionMode } from '../types';
+import type { ConversionMode } from '../types';
 
 export const useMarkdownOperations = () => {
   const { track } = useAnalytics();

@@ -1,12 +1,9 @@
+import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 
-import { useTranslations } from 'next-intl';
-
+import { CopyButton } from '@/components/molecules/CopyButton';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-
-import { CopyButton } from '@/components/molecules/CopyButton';
-
 import { copyToClipboard } from '@/lib/copy';
 
 interface JsonOutputSectionProps {
@@ -43,7 +40,7 @@ export const JsonOutputSection: React.FC<JsonOutputSectionProps> = ({
       </div>
 
       <Card className='p-4'>
-        <pre className='whitespace-pre-wrap font-mono text-sm overflow-auto max-h-96'>{formattedJson}</pre>
+        <pre className='max-h-96 overflow-auto font-mono text-sm whitespace-pre-wrap'>{formattedJson}</pre>
       </Card>
     </div>
   );
