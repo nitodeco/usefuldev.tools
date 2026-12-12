@@ -17,14 +17,14 @@ export const CharacterAnalysis: React.FC<CharacterAnalysisProps> = ({ testString
   return (
     <div className='space-y-3'>
       <div className='flex flex-wrap gap-2'>
-        {Array.from(testString).map((char, index) => {
-          const isMatch = characterMatches[index];
+        {Array.from(testString.matchAll(/[\s\S]/gu), ({ 0: char, index: offset }) => {
+          const isMatch = characterMatches.at(offset);
           const isSpace = char === ' ';
           const displayChar = isSpace ? '␣' : char;
 
           return (
             <div
-              key={index}
+              key={offset}
               className={cn(
                 'flex items-center justify-center w-12 h-12 font-mono text-lg font-medium',
                 isMatch

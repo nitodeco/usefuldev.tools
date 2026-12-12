@@ -13,30 +13,22 @@ import { copyToClipboard } from '@/lib/copy';
 
 import type { UuidVersion } from './types';
 
+const GENERATOR_BY_VERSION = {
+  v1: () => uuidv1(),
+  v4: () => crypto.randomUUID(),
+  v6: () => uuidv6(),
+  v7: () => uuidv7(),
+};
+
 export const UuidPage: React.FC = () => {
   const t = useTranslations('tools.uuid');
   const { track } = useAnalytics();
   const [selectedVersion, setSelectedVersion] = useState<UuidVersion>('v4');
-  const [generatedUuid, setGeneratedUuid] = useState<string>('');
+  const [generatedUuid, setGeneratedUuid] = useState<string>(() => crypto.randomUUID());
   const [copied, setCopied] = useState<boolean>(false);
 
-  const generateUuid = (version: UuidVersion): string => {
-    switch (version) {
-      case 'v1':
-        return uuidv1();
-      case 'v4':
-        return crypto.randomUUID();
-      case 'v6':
-        return uuidv6();
-      case 'v7':
-        return uuidv7();
-      default:
-        return crypto.randomUUID();
-    }
-  };
-
   const handleGenerate = () => {
-    const newUuid = generateUuid(selectedVersion);
+    const newUuid = GENERATOR_BY_VERSION[selectedVersion]();
 
     setGeneratedUuid(newUuid);
     setCopied(false);
@@ -47,10 +39,12 @@ export const UuidPage: React.FC = () => {
     });
   };
 
-  const generateInitialUuid = useEffectEvent(handleGenerate);
+  const trackInitialUuid = useEffectEvent(() => {
+    track('uuid_generated', { version: selectedVersion, uuid_length: generatedUuid.length });
+  });
 
   useEffect(() => {
-    generateInitialUuid();
+    trackInitialUuid();
   }, []);
 
   const uuidVersions: { value: UuidVersion; label: string }[] = [
