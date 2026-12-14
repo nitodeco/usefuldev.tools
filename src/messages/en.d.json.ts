@@ -34,7 +34,13 @@ declare const messages: {
         "csv": "CSV/JSON Converter",
         "base64": "Base64 Converter",
         "json": "JSON Validator",
-        "privacy": "Privacy Policy"
+        "privacy": "Privacy Policy",
+        "contrast": "WCAG Contrast Checker",
+        "palette": "Color Palette Generator",
+        "timestamp": "Unix Timestamp Converter",
+        "json-diff": "JSON Diff and JSONPath",
+        "cron": "Cron Expression Builder",
+        "gradient": "CSS Gradient Generator"
     },
     "home": {
         "title": "Useful Developer Tools",
@@ -255,6 +261,34 @@ declare const messages: {
             "prettifyOptions": "Formatting Options",
             "indentSize": "Indent Size",
             "sortKeys": "Sort Keys"
+        },
+        "contrast": {
+            "title": "WCAG Contrast Checker",
+            "description": "Check foreground and background colors against WCAG AA and AAA text contrast requirements."
+        },
+        "palette": {
+            "title": "Color Palette Generator",
+            "description": "Create tints and shades from a base color and export CSS variables."
+        },
+        "timestamp": {
+            "title": "Unix Timestamp Converter",
+            "description": "Convert Unix seconds, milliseconds and ISO dates across time zones."
+        },
+        "json-diff": {
+            "title": "JSON Diff and JSONPath",
+            "description": "Compare JSON documents or query nested values with JSONPath."
+        },
+        "jwt": {
+            "title": "JWT Decoder",
+            "description": "Decode a JSON Web Token header, claims and expiration locally."
+        },
+        "cron": {
+            "title": "Cron Expression Builder",
+            "description": "Build a five-field cron schedule and preview upcoming runs in a time zone."
+        },
+        "gradient": {
+            "title": "CSS Gradient Generator",
+            "description": "Design linear, radial and conic gradients with adjustable color stops."
         }
     },
     "fileUpload": {
