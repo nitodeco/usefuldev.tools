@@ -16,18 +16,25 @@ export async function GET() {
 
     ## Available Tools
 
-    The application currently offers 8 main developer tools organized into 4 categories:
+    The application currently offers 16 developer tools organized into 4 categories:
 
     ### Generators
+    - **CSS Gradient Generator** (/gradient): Design linear, radial and conic gradients with adjustable color stops.
+    - **Cron Expression Builder** (/cron): Build a five-field cron schedule and preview upcoming runs in a time zone.
+    - **Color Palette Generator** (/palette): Create tints and shades from a base color and export CSS variables.
     - **UUID Generator** (/uuid): Generate UUIDs (Universally Unique Identifiers) in different versions including Version 1 (Time-based), Version 4 (Random), Version 6 (Reordered time), and Version 7 (Unix timestamp)
 
     ### Testing
+    - **JSON Diff and JSONPath** (/json-diff): Compare JSON documents or query nested values with JSONPath.
+    - **WCAG Contrast Checker** (/contrast): Check foreground and background colors against WCAG AA and AAA text contrast requirements.
     - **Regex Tester** (/regex): Validate and test regular expressions with real-time feedback, including pattern validation, test string matching, and character analysis
 
     ### Cryptography
+    - **JWT Decoder** (/jwt): Decode a JSON Web Token header, claims and expiration locally.
     - **Hash Generator** (/hash): Generate cryptographic hashes using various algorithms including MD5, SHA-256, SHA-512, bcrypt, and xxHash
 
     ### Converters
+    - **Unix Timestamp Converter** (/timestamp): Convert Unix seconds, milliseconds and ISO dates across time zones.
     - **Base64 Converter** (/base64): Encode and decode Base64 strings with support for text input and file uploads
     - **CSV/JSON Converter** (/csv): Convert between CSV and JSON formats with parsing and formatting capabilities
     - **Markdown Converter** (/markdown): Convert Markdown to HTML with live preview functionality
