@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
 
 import { Button } from '@/components/atoms/Button';
 import { ColorWheel } from '@/components/molecules/ColorPicker';
@@ -23,6 +23,7 @@ import {
   rgbaToHex,
   rgbaToHsl,
   rgbaToOklch,
+  round,
 } from '@/lib/color';
 import { copyToClipboard } from '@/lib/copy';
 
@@ -34,70 +35,37 @@ export const ColorConverterPage: React.FC = () => {
   const [model, setModel] = useState<PickerModel>('hsl');
   const [alpha, setAlpha] = useState<number>(1);
 
-  const [hsl, setHsl] = useState<HSL>({ h: 200, s: 60, l: 50, a: 1 });
-  const [oklch, setOklch] = useState<OKLCH>({ l: 0.75, c: 0.1, h: 200, a: 1 });
-  const [rgb, setRgb] = useState<RGBA>({ r: 60, g: 140, b: 220, a: 1 });
-
-  const currentRgba: RGBA = useMemo(() => {
-    const a = alpha;
-
-    if (model === 'hsl') return { ...hslToRgba({ ...hsl, a }), a };
-    if (model === 'oklch') return { ...oklchToRgba({ ...oklch, a }), a };
-
-    return { ...rgb, a };
-  }, [alpha, hsl, model, oklch, rgb]);
-
-  const currentHex = rgbaToHex(currentRgba, false);
+  const [color, setColor] = useState<HSL | OKLCH | RGBA>({ h: 200, s: 60, l: 50 });
+  const rgb = 'r' in color ? color : 's' in color ? hslToRgba(color) : oklchToRgba(color);
+  const hsl = 's' in color ? color : rgbaToHsl(rgb);
+  const oklch = 'c' in color ? color : rgbaToOklch(rgb);
+  const currentRgba = { ...rgb, a: alpha };
+  const currentHex = rgbaToHex(currentRgba, true);
   const asRGB = formatRGB(currentRgba);
   const asRGBA = formatRGBA(currentRgba);
-  const asHSL = formatHSL(rgbaToHsl(currentRgba));
-  const asOKLCH = formatOKLCH(rgbaToOklch(currentRgba));
-  const showOklchWarning = model === 'oklch' && oklchClipped(oklch);
-
-  const textContrastClass = useMemo(() => {
-    const yiq = (currentRgba.r * 299 + currentRgba.g * 587 + currentRgba.b * 114) / 1000;
-
-    return yiq >= 128 ? 'text-black' : 'text-white';
-  }, [currentRgba]);
-
-  const hue = model === 'hsl' ? hsl.h : model === 'oklch' ? oklch.h : rgbaToHsl(rgb).h;
-
-  const handleHexInput = (value: string) => {
-    try {
-      const rgba = hexToRgba(value);
-
-      setRgb({ ...rgba, a: alpha });
-      const hslNew = rgbaToHsl(rgba);
-
-      setHsl({ ...hslNew, a: alpha });
-      const ok = rgbaToOklch(rgba);
-
-      setOklch({ ...ok, a: alpha });
-    } catch (_e) {
-      // ignore
-    }
-  };
+  const asHSL = formatHSL({ ...hsl, a: alpha });
+  const asOKLCH = formatOKLCH({ ...oklch, a: alpha });
+  const isClipped = 'c' in color && oklchClipped(color);
 
   const wheelLabel = tx('tools.color.channels.hue');
 
   const [copied, setCopied] = useState<{ [k: string]: boolean }>({});
   const onCopy = (key: string, text: string) => copyToClipboard(text, (v) => setCopied((s) => ({ ...s, [key]: v })));
-  const hexInputRef = useRef<HTMLInputElement | null>(null);
 
   return (
-    <div className='container mx-auto max-w-6xl space-y-8 p-6'>
+    <div className='container mx-auto max-w-6xl space-y-8 md:p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{tx('tools.color.title')}</h1>
         <p className='text-muted-foreground'>{tx('tools.color.description')}</p>
       </div>
 
-      <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+      <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
         <Card className='space-y-4 p-4'>
-          <div className='flex items-center justify-between gap-3'>
+          <div className='flex flex-wrap items-center justify-between gap-2'>
             <div className='flex items-center gap-3'>
               <Badge variant='secondary'>{tx('tools.color.model.label')}</Badge>
               <Select value={model} onValueChange={(v: PickerModel) => setModel(v)}>
-                <SelectTrigger className='w-40'>
+                <SelectTrigger aria-label={tx('tools.color.model.label')} className='w-26 sm:w-40'>
                   <SelectValue placeholder={tx('tools.color.model.placeholder')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -118,12 +86,8 @@ export const ColorConverterPage: React.FC = () => {
 
           <div className='flex flex-col items-center gap-4'>
             <ColorWheel
-              hue={hue}
-              onChange={(h) => {
-                if (model === 'hsl') setHsl((s) => ({ ...s, h }));
-                if (model === 'oklch') setOklch((s) => ({ ...s, h }));
-                if (model === 'rgb') setRgb((prev) => ({ ...hslToRgba({ ...rgbaToHsl(prev), h }), a: alpha }));
-              }}
+              hue={model === 'oklch' ? oklch.h : hsl.h}
+              onChange={(hue) => setColor(model === 'oklch' ? { ...oklch, h: hue } : { ...hsl, h: hue })}
               thickness={20}
               ariaLabel={wheelLabel}
             />
@@ -136,7 +100,7 @@ export const ColorConverterPage: React.FC = () => {
                   min={0}
                   max={100}
                   step={1}
-                  onChange={(v) => setHsl((s) => ({ ...s, s: v }))}
+                  onChange={(value) => setColor({ ...hsl, s: value })}
                 />
                 <ChannelControl
                   label={tx('tools.color.channels.lightness')}
@@ -144,7 +108,7 @@ export const ColorConverterPage: React.FC = () => {
                   min={0}
                   max={100}
                   step={1}
-                  onChange={(v) => setHsl((s) => ({ ...s, l: v }))}
+                  onChange={(value) => setColor({ ...hsl, l: value })}
                 />
               </div>
             )}
@@ -152,11 +116,11 @@ export const ColorConverterPage: React.FC = () => {
               <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2'>
                 <ChannelControl
                   label={tx('tools.color.channels.luminance')}
-                  value={oklch.l * 100}
+                  value={oklch.l}
                   min={0}
-                  max={100}
-                  step={0.5}
-                  onChange={(v) => setOklch((s) => ({ ...s, l: v / 100 }))}
+                  max={1}
+                  step={0.005}
+                  onChange={(value) => setColor({ ...oklch, l: value })}
                 />
                 <ChannelControl
                   label={tx('tools.color.channels.chroma')}
@@ -164,7 +128,7 @@ export const ColorConverterPage: React.FC = () => {
                   min={0}
                   max={0.4}
                   step={0.005}
-                  onChange={(v) => setOklch((s) => ({ ...s, c: v }))}
+                  onChange={(value) => setColor({ ...oklch, c: value })}
                 />
               </div>
             )}
@@ -176,7 +140,7 @@ export const ColorConverterPage: React.FC = () => {
                   min={0}
                   max={255}
                   step={1}
-                  onChange={(v) => setRgb((s) => ({ ...s, r: Math.round(v) }))}
+                  onChange={(value) => setColor({ ...rgb, r: Math.round(value) })}
                 />
                 <ChannelControl
                   label={tx('tools.color.channels.green')}
@@ -184,7 +148,7 @@ export const ColorConverterPage: React.FC = () => {
                   min={0}
                   max={255}
                   step={1}
-                  onChange={(v) => setRgb((s) => ({ ...s, g: Math.round(v) }))}
+                  onChange={(value) => setColor({ ...rgb, g: Math.round(value) })}
                 />
                 <ChannelControl
                   label={tx('tools.color.channels.blue')}
@@ -192,7 +156,7 @@ export const ColorConverterPage: React.FC = () => {
                   min={0}
                   max={255}
                   step={1}
-                  onChange={(v) => setRgb((s) => ({ ...s, b: Math.round(v) }))}
+                  onChange={(value) => setColor({ ...rgb, b: Math.round(value) })}
                 />
               </div>
             )}
@@ -207,37 +171,14 @@ export const ColorConverterPage: React.FC = () => {
               />
             </div>
 
-            <div className='w-full space-y-2'>
-              <label htmlFor='hex' className='text-sm text-muted-foreground'>
-                {tx('tools.color.inputs.hex')}
-              </label>
-              <div className='flex gap-2'>
-                <Input
-                  id='hex'
-                  ref={hexInputRef}
-                  defaultValue={currentHex}
-                  onBlur={(e) => handleHexInput(e.target.value)}
-                />
-                <Button onClick={() => handleHexInput(currentHex)}>{tx('tools.color.inputs.apply')}</Button>
-                <Button
-                  variant='outline'
-                  onClick={async () => {
-                    try {
-                      const text = await navigator.clipboard.readText();
-
-                      if (text) {
-                        if (hexInputRef.current) hexInputRef.current.value = text;
-                        handleHexInput(text);
-                      }
-                    } catch (_e) {
-                      // ignore
-                    }
-                  }}
-                >
-                  {tx('tools.color.inputs.paste')}
-                </Button>
-              </div>
-            </div>
+            <HexInput
+              key={currentHex}
+              hex={currentHex}
+              onApply={(rgba) => {
+                setColor(rgba);
+                setAlpha(rgba.a ?? 1);
+              }}
+            />
 
             <div className='w-full space-y-3'>
               <div className='text-sm font-medium'>{tx('tools.color.direct.title')}</div>
@@ -249,7 +190,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={360}
                     step={1}
-                    onChange={(v) => setHsl((s) => ({ ...s, h: v }))}
+                    onChange={(value) => setColor({ ...hsl, h: value })}
                   />
                   <NumberField
                     label={tx('tools.color.channels.saturation')}
@@ -257,7 +198,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={100}
                     step={1}
-                    onChange={(v) => setHsl((s) => ({ ...s, s: v }))}
+                    onChange={(value) => setColor({ ...hsl, s: value })}
                   />
                   <NumberField
                     label={tx('tools.color.channels.lightness')}
@@ -265,7 +206,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={100}
                     step={1}
-                    onChange={(v) => setHsl((s) => ({ ...s, l: v }))}
+                    onChange={(value) => setColor({ ...hsl, l: value })}
                   />
                 </div>
               )}
@@ -277,7 +218,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={1}
                     step={0.005}
-                    onChange={(v) => setOklch((s) => ({ ...s, l: v }))}
+                    onChange={(value) => setColor({ ...oklch, l: value })}
                   />
                   <NumberField
                     label={tx('tools.color.channels.chroma')}
@@ -285,7 +226,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={0.4}
                     step={0.005}
-                    onChange={(v) => setOklch((s) => ({ ...s, c: v }))}
+                    onChange={(value) => setColor({ ...oklch, c: value })}
                   />
                   <NumberField
                     label={tx('tools.color.channels.hue')}
@@ -293,7 +234,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={360}
                     step={1}
-                    onChange={(v) => setOklch((s) => ({ ...s, h: v }))}
+                    onChange={(value) => setColor({ ...oklch, h: value })}
                   />
                 </div>
               )}
@@ -305,7 +246,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={255}
                     step={1}
-                    onChange={(v) => setRgb((s) => ({ ...s, r: Math.round(v) }))}
+                    onChange={(value) => setColor({ ...rgb, r: Math.round(value) })}
                   />
                   <NumberField
                     label={tx('tools.color.channels.green')}
@@ -313,7 +254,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={255}
                     step={1}
-                    onChange={(v) => setRgb((s) => ({ ...s, g: Math.round(v) }))}
+                    onChange={(value) => setColor({ ...rgb, g: Math.round(value) })}
                   />
                   <NumberField
                     label={tx('tools.color.channels.blue')}
@@ -321,7 +262,7 @@ export const ColorConverterPage: React.FC = () => {
                     min={0}
                     max={255}
                     step={1}
-                    onChange={(v) => setRgb((s) => ({ ...s, b: Math.round(v) }))}
+                    onChange={(value) => setColor({ ...rgb, b: Math.round(value) })}
                   />
                 </div>
               )}
@@ -329,8 +270,8 @@ export const ColorConverterPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card className={`space-y-4 p-4 transition-colors ${textContrastClass}`} style={{ backgroundColor: asRGBA }}>
-          {showOklchWarning && (
+        <Card className='space-y-4 p-4 transition-colors' style={{ backgroundColor: asRGBA }}>
+          {isClipped && (
             <div className='rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900'>
               {tx('tools.color.warnings.oklchClipped')}
             </div>
@@ -383,18 +324,19 @@ const ChannelControl: React.FC<{
 }> = ({ label, value, min, max, step = 1, onChange }) => {
   return (
     <div className='space-y-1'>
-      <div className='flex items-center justify-between'>
+      <div className='flex flex-wrap items-center justify-between gap-3'>
         <span className='text-sm text-muted-foreground'>{label}</span>
-        <span className='text-xs tabular-nums'>{value.toFixed(step < 1 ? 2 : 0)}</span>
+        <span className='text-xs tabular-nums'>{round(value, 4)}</span>
       </div>
       <input
         type='range'
+        aria-label={label}
         min={min}
         max={max}
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className='w-full accent-primary'
+        className='h-8 w-full accent-primary'
       />
     </div>
   );
@@ -406,7 +348,7 @@ const FormatRow: React.FC<{ label: string; value: string; onCopy: () => void; co
   onCopy,
   copied,
 }) => (
-  <div className='flex items-center gap-3 rounded-lg border border-white/40 bg-white/70 p-3 backdrop-blur dark:border-white/20 dark:bg-black/30'>
+  <div className='flex items-center gap-3 rounded-lg border bg-card p-2 text-card-foreground sm:p-3'>
     <Badge variant='secondary' className='text-xs'>
       {label}
     </Badge>
@@ -423,21 +365,108 @@ const NumberField: React.FC<{
   step?: number;
   onChange: (v: number) => void;
 }> = ({ label, value, min, max, step = 1, onChange }) => {
+  const inputId = useId();
+  const [maybeDraft, setDraft] = useState<string>();
+
   return (
     <div className='space-y-1'>
-      <label className='text-sm text-muted-foreground'>{label}</label>
+      <label htmlFor={inputId} className='text-sm text-muted-foreground'>
+        {label}
+      </label>
       <Input
+        id={inputId}
         type='number'
-        value={Number.isFinite(value) ? value : 0}
+        inputMode='decimal'
+        value={maybeDraft ?? round(value, 6)}
         min={min}
         max={max}
         step={step}
-        onChange={(e) => {
-          const v = parseFloat(e.target.value);
+        onBlur={() => setDraft(undefined)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            event.currentTarget.blur();
+          }
+        }}
+        onChange={({ currentTarget: { value: draft, valueAsNumber } }) => {
+          setDraft(draft);
 
-          if (!Number.isNaN(v)) onChange(Math.min(Math.max(v, min), max));
+          if (Number.isFinite(valueAsNumber)) {
+            onChange(Math.min(Math.max(valueAsNumber, min), max));
+          }
         }}
       />
     </div>
+  );
+};
+
+const HexInput = ({ hex, onApply }: { hex: string; onApply: (rgba: RGBA) => void }) => {
+  const tx = useTranslations('tools.color.inputs');
+  const [draft, setDraft] = useState(hex);
+  const [maybeError, setError] = useState<string>();
+
+  const applyHex = (input: string) => {
+    try {
+      const rgba = hexToRgba(input);
+
+      setDraft(rgbaToHex(rgba, true));
+      setError(undefined);
+      onApply(rgba);
+    } catch {
+      setDraft(input);
+      setError(tx('invalid'));
+    }
+  };
+
+  return (
+    <form
+      className='w-full space-y-2'
+      onSubmit={(event) => {
+        event.preventDefault();
+
+        if (draft !== hex) {
+          applyHex(draft);
+        }
+      }}
+    >
+      <label htmlFor='hex' className='text-sm text-muted-foreground'>
+        {tx('hex')}
+      </label>
+      <div className='grid grid-cols-2 gap-2 sm:flex'>
+        <Input
+          className='col-span-2'
+          id='hex'
+          value={draft}
+          aria-invalid={Boolean(maybeError)}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            setError(undefined);
+          }}
+          onBlur={(event) => {
+            if (draft !== hex && !event.currentTarget.form?.contains(event.relatedTarget)) {
+              applyHex(draft);
+            }
+          }}
+        />
+        <Button type='submit'>{tx('apply')}</Button>
+        <Button
+          type='button'
+          variant='outline'
+          onClick={async () => {
+            try {
+              applyHex(await navigator.clipboard.readText());
+            } catch {
+              setError(tx('pasteError'));
+            }
+          }}
+        >
+          {tx('paste')}
+        </Button>
+      </div>
+      {maybeError && (
+        <p role='alert' className='text-sm text-destructive'>
+          {maybeError}
+        </p>
+      )}
+    </form>
   );
 };

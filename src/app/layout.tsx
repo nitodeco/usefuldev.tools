@@ -40,12 +40,12 @@ export default async function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <NextIntlClientProvider messages={messages}>
           <RootProvider>
-            <div className='fixed top-4 right-4 z-40'>
+            <div className='absolute top-4 right-4 z-40 md:fixed'>
               <ThemeToggle />
             </div>
             <Sidebar defaultOpen={defaultSidebarOpen}>
               <div className='flex flex-1 flex-col'>
-                <div className='flex-1 p-6'>{children}</div>
+                <div className='flex-1 p-4 md:p-6'>{children}</div>
                 <Footer />
               </div>
             </Sidebar>

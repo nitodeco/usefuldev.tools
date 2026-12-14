@@ -62,9 +62,7 @@ const fileToBase64 = (file: File): Promise<string> => {
 
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        const base64 = reader.result.split(',')[1] || reader.result;
-
-        resolve(base64);
+        resolve(reader.result.slice(reader.result.indexOf(',') + 1));
       } else {
         reject(new Error('Failed to read file as Base64'));
       }
@@ -114,6 +112,9 @@ export const useBase64Operations = () => {
 
   const handleFileUpload = useCallback(
     async (file: File) => {
+      setFileInfo(undefined);
+      setOutputText('');
+
       if (file.size > MAX_FILE_SIZE) {
         setError('File is too large (max 10MB)');
         setIsValid(false);
@@ -125,7 +126,11 @@ export const useBase64Operations = () => {
       setError(undefined);
 
       try {
-        const base64Result = await fileToBase64(file);
+        const base64Result = mode === 'encode' ? await fileToBase64(file) : (await file.text()).replace(/\s/g, '');
+
+        if (!base64Result || (mode === 'decode' && !validateBase64(base64Result))) {
+          throw new Error(base64Result ? 'Invalid Base64 format' : 'File is empty');
+        }
 
         setFileInfo({
           name: file.name,
@@ -164,7 +169,7 @@ export const useBase64Operations = () => {
       let filename: string;
 
       if (mode === 'decode') {
-        const mimeType = fileInfo?.type || detectMimeType(outputText);
+        const mimeType = detectMimeType(outputText);
 
         blob = base64ToBlob(outputText, mimeType);
 
@@ -180,7 +185,7 @@ export const useBase64Operations = () => {
 
         const extension = extensions[mimeType] || '';
 
-        filename = fileInfo?.name || `decoded-file${extension}`;
+        filename = `decoded-file${extension || '.bin'}`;
       } else {
         blob = new Blob([outputText], { type: 'text/plain' });
         filename = `${fileInfo?.name || 'encoded'}.base64.txt`;
@@ -261,6 +266,9 @@ export const useBase64Operations = () => {
 
       if (inputType === 'text') {
         convertText(inputText, nextMode);
+      } else {
+        setFileInfo(undefined);
+        convertText('', nextMode);
       }
     },
     inputType,

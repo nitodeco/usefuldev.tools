@@ -9,7 +9,6 @@ import type { FileInfo } from '@/types/file';
 interface FileUploadProps {
   onFileUpload: (file: File) => void;
   accept?: string;
-  maxSize?: number;
   disabled?: boolean;
   className?: string;
   children?: React.ReactNode;
@@ -24,7 +23,6 @@ interface FileUploadProps {
 export const FileUpload: React.FC<FileUploadProps> = ({
   onFileUpload,
   accept = '*/*',
-  maxSize = 10 * 1024 * 1024, // 10MB default
   disabled = false,
   className = '',
   children,
@@ -39,13 +37,11 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   const t = useTranslations('fileUpload');
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const maybeFile = event.currentTarget.files?.item(0);
+    event.currentTarget.value = '';
 
-    if (file) {
-      if (file.size > maxSize) {
-        return;
-      }
-      onFileUpload(file);
+    if (maybeFile) {
+      onFileUpload(maybeFile);
     }
   };
 
@@ -53,13 +49,10 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     event.preventDefault();
     if (disabled) return;
 
-    const file = event.dataTransfer.files?.[0];
+    const maybeFile = event.dataTransfer.files.item(0);
 
-    if (file) {
-      if (file.size > maxSize) {
-        return;
-      }
-      onFileUpload(file);
+    if (maybeFile) {
+      onFileUpload(maybeFile);
     }
   };
 
@@ -84,7 +77,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   const fileSizeFormatter = formatFileSize || defaultFormatFileSize;
 
   return (
-    <div className='space-y-3'>
+    <div className='space-y-3 wrap-anywhere'>
       <input
         ref={fileInputRef}
         type='file'

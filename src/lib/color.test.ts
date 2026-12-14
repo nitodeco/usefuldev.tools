@@ -63,3 +63,48 @@ describe('color utils', () => {
     expect(oklchClipped(within)).toBe(false);
   });
 });
+
+describe('CSS color boundaries', () => {
+  it.each(['red', 'rgb(1,2,3)', '#', 'abcde', 'abcdefg', '##123', '#123456789'])('rejects %s as HEX', (input) => {
+    expect(() => hexToRgba(input)).toThrow('Invalid hex color');
+  });
+
+  it('preserves shorthand and every alpha byte', () => {
+    expect(rgbaToHex(hexToRgba(' #abc0 '), true)).toBe('#aabbcc00');
+    expect(rgbaToHex(hexToRgba('abc8'))).toBe('#aabbcc');
+
+    for (const alpha of Array.from({ length: 256 }, (_, index) => index)) {
+      const hex = '#123456' + alpha.toString(16).padStart(2, '0');
+      const rgba = hexToRgba(hex);
+
+      expect(rgbaToHex(rgba, true)).toBe(alpha === 255 ? '#123456' : hex);
+      expect(rgba.a).toBeCloseTo(alpha / 255, 8);
+    }
+  });
+
+  it('keeps low opacity in CSS output', () => {
+    const rgba = hexToRgba('#00000001');
+
+    expect(formatRGBA(rgba)).toBe('rgba(0, 0, 0, 0.0039)');
+    expect(formatHSL(rgbaToHsl(rgba))).toBe('hsl(0 0% 0% / 0.0039)');
+    expect(formatOKLCH(rgbaToOklch(rgba))).toBe('oklch(0 0 0 / 0.0039)');
+  });
+
+  it.each([
+    '#000000',
+    '#ffffff',
+    '#ff0000',
+    '#00ff00',
+    '#0000ff',
+    '#00ffff',
+    '#ffff00',
+    '#ff00ff',
+    '#010101',
+    '#000001',
+  ])('roundtrips %s without gamut warnings', (hex) => {
+    const oklch = rgbaToOklch(hexToRgba(hex));
+
+    expect(oklchClipped(oklch)).toBe(false);
+    expect(rgbaToHex(oklchToRgba(oklch))).toBe(hex);
+  });
+});

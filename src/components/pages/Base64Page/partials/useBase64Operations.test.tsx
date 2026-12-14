@@ -1,4 +1,4 @@
-import { act } from 'react';
+import { act, createRef, useImperativeHandle, type Ref } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
@@ -59,6 +59,40 @@ it('recomputes Base64 on mode changes and clears stale output and errors', () =>
       act(() => container.querySelector<HTMLButtonElement>(`#${action}`)?.click());
       expect(container.querySelector('output')?.textContent).toBe(expected);
     }
+  } finally {
+    act(() => root.unmount());
+  }
+});
+
+type Converter = ReturnType<typeof useBase64Operations>;
+
+const Harness = ({ ref }: { ref: Ref<Converter> }) => {
+  const converter = useBase64Operations();
+  useImperativeHandle(ref, () => converter);
+
+  return null;
+};
+
+it('reads wrapped Base64 from a file, rejects invalid input and resets when changing modes', async () => {
+  const container = document.createElement('div');
+  const root = createRoot(container);
+  const operations = createRef<Converter>();
+
+  act(() => root.render(<Harness ref={operations} />));
+
+  try {
+    act(() => operations.current?.setInputType('file'));
+    act(() => operations.current?.setMode('decode'));
+    await act(() => operations.current?.handleFileUpload(new File(['AP8B\nAg=='], 'binary.b64')));
+    expect(operations.current?.outputText).toBe('AP8BAg==');
+    expect(operations.current?.isValid).toBe(true);
+    act(() => operations.current?.setMode('encode'));
+    expect(operations.current?.fileInfo).toBeUndefined();
+    expect(operations.current?.outputText).toBe('');
+    act(() => operations.current?.setMode('decode'));
+    await act(() => operations.current?.handleFileUpload(new File(['%%%'], 'invalid.b64')));
+    expect(operations.current?.isValid).toBe(false);
+    expect(operations.current?.outputText).toBe('');
   } finally {
     act(() => root.unmount());
   }

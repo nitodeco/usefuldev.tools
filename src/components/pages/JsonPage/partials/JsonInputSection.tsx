@@ -32,7 +32,7 @@ export const JsonInputSection: React.FC<JsonInputSectionProps> = ({
 
   return (
     <div className='space-y-4'>
-      <div className='flex items-center justify-between'>
+      <div className='flex flex-wrap items-center justify-between gap-3'>
         <div className='flex items-center gap-3'>
           <h2 className='text-xl font-semibold'>{t('jsonInput')}</h2>
           <JsonValidationBadge isValid={isValid} error={error} />
@@ -63,7 +63,7 @@ export const JsonInputSection: React.FC<JsonInputSectionProps> = ({
           <div className='space-y-4'>
             <h3 className='text-sm font-medium'>{t('prettifyOptions')}</h3>
             <div className='space-y-3'>
-              <div className='flex items-center justify-between'>
+              <div className='flex flex-wrap items-center justify-between gap-3'>
                 <label htmlFor='indent-size' className='text-sm'>
                   {t('indentSize')}
                 </label>
@@ -82,7 +82,7 @@ export const JsonInputSection: React.FC<JsonInputSectionProps> = ({
                   className='w-20'
                 />
               </div>
-              <div className='flex items-center justify-between'>
+              <div className='flex flex-wrap items-center justify-between gap-3'>
                 <label htmlFor='sort-keys' className='text-sm'>
                   {t('sortKeys')}
                 </label>

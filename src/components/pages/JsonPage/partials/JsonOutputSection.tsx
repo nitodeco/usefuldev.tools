@@ -26,7 +26,7 @@ export const JsonOutputSection: React.FC<JsonOutputSectionProps> = ({
 
   return (
     <div className='space-y-4'>
-      <div className='flex items-center justify-between'>
+      <div className='flex flex-wrap items-center justify-between gap-3'>
         <h2 className='text-xl font-semibold'>{t('formattedOutput')}</h2>
         <div className='flex items-center gap-2'>
           <Button variant='outline' size='sm' onClick={onFormatJson}>

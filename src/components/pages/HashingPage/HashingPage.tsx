@@ -93,7 +93,7 @@ export const HashingPage: React.FC = () => {
   };
 
   return (
-    <div className='container mx-auto max-w-4xl space-y-8 p-6'>
+    <div className='container mx-auto max-w-4xl space-y-8 md:p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>
@@ -101,9 +101,9 @@ export const HashingPage: React.FC = () => {
 
       <div className='space-y-6'>
         <div className='space-y-4'>
-          <div className='flex items-center justify-between'>
+          <div className='flex flex-wrap items-center justify-between gap-3'>
             <h2 className='text-xl font-semibold'>{t('inputText')}</h2>
-            <div className='flex items-center justify-end gap-3'>
+            <div className='flex flex-wrap items-center justify-end gap-3'>
               <Select value={selectedAlgorithm} onValueChange={(value: HashAlgorithm) => setSelectedAlgorithm(value)}>
                 <SelectTrigger className='w-48'>
                   <SelectValue placeholder={t('selectAlgorithm')} />

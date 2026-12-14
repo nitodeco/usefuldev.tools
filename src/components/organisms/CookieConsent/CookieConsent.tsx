@@ -68,7 +68,7 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (!isVisible) return null;
 
     const containerClasses = cn(
-      'fixed z-50 transition-all duration-700',
+      'fixed z-50 max-h-dvh overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] transition-all duration-700',
       isAnimatingOut ? 'translate-y-full opacity-0' : 'translate-y-0 opacity-100',
       className,
     );
@@ -79,7 +79,7 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
         containerClasses,
         variant === 'mini'
           ? 'left-0 right-0 sm:left-4 bottom-4 w-full sm:max-w-3xl'
-          : 'bottom-0 left-0 right-0 sm:left-4 sm:bottom-4 w-full sm:max-w-md',
+          : 'bottom-0 left-0 right-0 sm:left-4 sm:bottom-4 w-full sm:max-w-lg',
       ),
       ...props,
     };
@@ -87,12 +87,12 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (variant === 'default') {
       return (
         <div {...commonWrapperProps}>
-          <Card className='m-3 border-2 shadow-lg'>
-            <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
+          <Card className='m-3 gap-3 border-2 py-4 shadow-lg'>
+            <CardHeader className='flex flex-row items-center justify-between space-y-0 px-4'>
               <CardTitle className='text-lg'>{t('title')}</CardTitle>
               <Cookie className='h-5 w-5' />
             </CardHeader>
-            <CardContent className='space-y-3'>
+            <CardContent className='space-y-2 px-4'>
               <CardDescription className='text-sm'>{t('description')}</CardDescription>
               <p className='text-xs text-muted-foreground'>{t('byAccepting')}</p>
               <button
@@ -104,16 +104,16 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
                 {t('learnMore')}
               </button>
             </CardContent>
-            <CardFooter className='flex gap-2 pt-2'>
+            <CardFooter className='grid grid-cols-1 gap-2 px-4 sm:grid-cols-2'>
               <Button
                 onClick={handleAcceptNecessaryOnly}
                 variant='outline'
-                className='flex-1'
+                className='h-auto min-h-11 whitespace-normal'
                 aria-label={t('acceptNecessary')}
               >
                 {t('acceptNecessary')}
               </Button>
-              <Button onClick={handleAccept} className='flex-1' aria-label={t('acceptAll')}>
+              <Button onClick={handleAccept} className='h-auto min-h-11 whitespace-normal' aria-label={t('acceptAll')}>
                 {t('acceptAll')}
               </Button>
             </CardFooter>
@@ -125,15 +125,15 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (variant === 'small') {
       return (
         <div {...commonWrapperProps}>
-          <Card className='m-3 border-2 shadow-lg'>
-            <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
+          <Card className='m-3 gap-3 border-2 py-4 shadow-lg'>
+            <CardHeader className='flex flex-row items-center justify-between space-y-0 px-4'>
               <CardTitle className='text-base'>{t('title')}</CardTitle>
               <Cookie className='h-4 w-4' />
             </CardHeader>
             <CardContent className='pt-0 pb-2'>
               <CardDescription className='text-sm'>{t('descriptionShort')}</CardDescription>
             </CardContent>
-            <CardFooter className='flex gap-2 pt-2'>
+            <CardFooter className='grid grid-cols-1 gap-2 px-4 sm:grid-cols-2'>
               <Button
                 onClick={handleDecline}
                 variant='outline'
