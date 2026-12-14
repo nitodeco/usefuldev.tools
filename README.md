@@ -14,19 +14,35 @@
 
 ## 🚀 Features
 
-<img src="docs/screenshot.png" alt="Useful Dev Tools Demo" width="100%" height="auto">
+<img src="docs/screenshot.png" alt="Useful Dev Tools homepage showing all 16 tools and category filters" width="100%" height="auto">
 
-Useful Dev Tools provides a comprehensive suite of developer utilities, all running client-side for privacy and speed:
+### Generators
 
-- **Hash Generator** - Generate MD5, SHA-256, SHA-512, bcrypt, and xxHash hashes
-- **Base64 Converter** - Encode/decode text and files to/from Base64
-- **UUID Generator** - Generate UUIDs in multiple versions (v1, v4, v6, v7)
-- **Regex Tester** - Test regular expressions with real-time validation and character analysis
-- **CSV/JSON Converter** - Convert between CSV and JSON formats with customizable options
-- **JSON Formatter & Validator** - Validate, pretty-print, and minify JSON with configurable options
-- **Markdown Converter** - Convert between Markdown and HTML with live preview
-- **URL Encoder/Decoder** - Encode and decode URLs with component-level encoding options
-- **Color Converter** - Convert and compare colors across HSL, OKLCH, and RGB; copy HEX/RGB/RGBA/HSL/OKLCH with live preview and alpha support
+- **[UUID Generator](https://usefuldev.tools/uuid)** — Generate UUIDs in versions 1, 4, 6, and 7.
+- **[Color Palette Generator](https://usefuldev.tools/palette)** — Create 11 shades from a base color and copy them as CSS variables.
+- **[Cron Expression Builder](https://usefuldev.tools/cron)** — Build a five-field schedule and preview the next five runs in your chosen time zone.
+- **[CSS Gradient Generator](https://usefuldev.tools/gradient)** — Adjust color stops and copy CSS for linear, radial, and conic gradients.
+
+### Testing
+
+- **[Regex Validator](https://usefuldev.tools/regex)** — Test regular expressions against sample text and inspect individual character matches.
+- **[JSON Validator](https://usefuldev.tools/json)** — Validate, format, sort, and minify JSON.
+- **[WCAG Contrast Checker](https://usefuldev.tools/contrast)** — Check text and background colors against AA and AAA thresholds for normal and large text.
+- **[JSON Diff and JSONPath](https://usefuldev.tools/json-diff)** — Compare two documents or use JSONPath to query nested values.
+
+### Cryptography
+
+- **[Hash Generator](https://usefuldev.tools/hash)** — Generate MD5, SHA-256, SHA-512, bcrypt, and xxHash hashes.
+- **[JWT Decoder](https://usefuldev.tools/jwt)** — Inspect a token’s header, payload, and time claims in UTC.
+
+### Converters
+
+- **[CSV-JSON Converter](https://usefuldev.tools/csv)** — Convert between CSV and JSON with configurable headers and formatting.
+- **[Base64 Converter](https://usefuldev.tools/base64)** — Encode and decode text and files.
+- **[Markdown-HTML Converter](https://usefuldev.tools/markdown)** — Convert between Markdown and HTML and preview rendered Markdown.
+- **[URL Encoder](https://usefuldev.tools/url-encoder)** — Encode and decode entire URLs or individual components.
+- **[Color Converter](https://usefuldev.tools/color)** — Preview colors and copy HEX, RGB, RGBA, HSL, and OKLCH values.
+- **[Unix Timestamp Converter](https://usefuldev.tools/timestamp)** — Convert between Unix seconds, milliseconds, and ISO 8601 dates and display the result in another time zone.
 
 ## 🛠️ Tech Stack
 
