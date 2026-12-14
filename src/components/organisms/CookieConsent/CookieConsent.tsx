@@ -68,7 +68,7 @@ const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps>(
     if (!isVisible) return null;
 
     const containerClasses = cn(
-      'fixed z-50 max-h-dvh overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] transition-all duration-700',
+      'fixed z-50 max-h-dvh [&_button]:cursor-pointer overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] transition-all duration-700',
       isAnimatingOut ? 'translate-y-full opacity-0' : 'translate-y-0 opacity-100',
       className,
     );
