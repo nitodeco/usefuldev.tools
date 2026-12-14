@@ -50,21 +50,14 @@ export const useJsonValidation = (): UseJsonValidationReturn => {
       }
 
       try {
-        const parsed = JSON.parse(input);
-
-        let formattedJson: string;
-
-        if (options.sortKeys && typeof parsed === 'object' && parsed !== null) {
-          formattedJson = JSON.stringify(sortObjectKeys(parsed), null, options.indent);
-        } else {
-          formattedJson = JSON.stringify(parsed, null, options.indent);
-        }
+        const parsed: unknown = JSON.parse(input);
+        const parsedObject = options.sortKeys ? sortObjectKeys(parsed) : parsed;
 
         setValidationResult({
           isValid: true,
           error: '',
-          formattedJson,
-          parsedObject: parsed,
+          formattedJson: JSON.stringify(parsedObject, null, options.indent),
+          parsedObject,
         });
 
         track('json_validated', {
@@ -87,7 +80,6 @@ export const useJsonValidation = (): UseJsonValidationReturn => {
         track('json_validated', {
           input_length: input.length,
           is_valid: false,
-          error: errorMessage,
           indent_size: options.indent,
           sort_keys: options.sortKeys,
         });
@@ -97,13 +89,13 @@ export const useJsonValidation = (): UseJsonValidationReturn => {
   );
 
   const formatJson = useCallback(() => {
-    if (validationResult.isValid && validationResult.parsedObject !== null) {
+    if (validationResult.isValid) {
       validateAndFormatJson(jsonInput, formattingOptions);
     }
-  }, [jsonInput, formattingOptions, validationResult.isValid, validationResult.parsedObject, validateAndFormatJson]);
+  }, [jsonInput, formattingOptions, validationResult.isValid, validateAndFormatJson]);
 
   const minifyJson = useCallback(() => {
-    if (validationResult.isValid && validationResult.parsedObject !== null) {
+    if (validationResult.isValid) {
       const minified = JSON.stringify(validationResult.parsedObject);
 
       setValidationResult((prev) => ({

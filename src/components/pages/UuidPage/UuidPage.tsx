@@ -27,14 +27,15 @@ export const UuidPage: React.FC = () => {
   const [generatedUuid, setGeneratedUuid] = useState<string>(() => crypto.randomUUID());
   const [copied, setCopied] = useState<boolean>(false);
 
-  const handleGenerate = () => {
-    const newUuid = GENERATOR_BY_VERSION[selectedVersion]();
+  const handleGenerate = (version: UuidVersion) => {
+    setSelectedVersion(version);
+    const newUuid = GENERATOR_BY_VERSION[version]();
 
     setGeneratedUuid(newUuid);
     setCopied(false);
 
     track('uuid_generated', {
-      version: selectedVersion,
+      version,
       uuid_length: newUuid.length,
     });
   };
@@ -55,17 +56,17 @@ export const UuidPage: React.FC = () => {
   ];
 
   return (
-    <div className='container mx-auto max-w-4xl space-y-8 p-6'>
+    <div className='container mx-auto max-w-4xl space-y-8 md:p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>
       </div>
 
       <div className='space-y-6'>
-        <div className='flex items-center justify-between'>
+        <div className='flex flex-wrap items-center justify-between gap-3'>
           <h2 className='text-xl font-semibold'>{t('generatedUuids')}</h2>
-          <div className='flex items-center gap-3'>
-            <Select value={selectedVersion} onValueChange={(value: UuidVersion) => setSelectedVersion(value)}>
+          <div className='flex flex-wrap items-center gap-3'>
+            <Select value={selectedVersion} onValueChange={handleGenerate}>
               <SelectTrigger className='w-48'>
                 <SelectValue placeholder={t('selectVersion')} />
               </SelectTrigger>
@@ -77,7 +78,7 @@ export const UuidPage: React.FC = () => {
                 ))}
               </SelectContent>
             </Select>
-            <Button onClick={handleGenerate}>{t('generateSingle')}</Button>
+            <Button onClick={() => handleGenerate(selectedVersion)}>{t('generateSingle')}</Button>
           </div>
         </div>
 

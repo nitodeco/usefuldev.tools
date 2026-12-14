@@ -3,6 +3,8 @@
 
 declare const messages: {
     "title": "Useful Dev Tools",
+    "copy": "Copy to clipboard",
+    "copied": "Copied",
     "sidebar": {
         "appName": "Useful Dev Tools",
         "navigation": "Navigation",
@@ -118,7 +120,7 @@ declare const messages: {
                 "hue": "Hue",
                 "saturation": "Saturation",
                 "lightness": "Lightness",
-                "luminance": "Luminance",
+                "luminance": "Lightness (0–1)",
                 "chroma": "Chroma",
                 "red": "Red",
                 "green": "Green",
@@ -127,6 +129,8 @@ declare const messages: {
             },
             "inputs": {
                 "hex": "HEX input",
+                "invalid": "Enter 3, 4, 6 or 8 hexadecimal digits.",
+                "pasteError": "Clipboard unavailable. Paste into the HEX field.",
                 "apply": "Apply",
                 "paste": "Paste"
             },
@@ -139,7 +143,7 @@ declare const messages: {
             },
             "preview": "Preview",
             "warnings": {
-                "oklchClipped": "Selected OKLCH is outside sRGB gamut. Displayed color is clipped to the nearest sRGB value."
+                "oklchClipped": "Selected OKLCH is outside sRGB gamut. The preview and RGB, HEX and HSL values are clipped to sRGB."
             }
         },
         "csv": {
@@ -175,6 +179,7 @@ declare const messages: {
             "uploadFile": "Upload File",
             "dropFile": "Drop a file here or click to browse",
             "fileInfo": "File: {name} ({size})",
+            "decodeFormats": "Upload a text file containing Base64 (.txt, .b64 or .base64)",
             "supportedFormats": "Supports images, PDFs, text files, and more",
             "output": {
                 "fileEncoded": "File Encoded",

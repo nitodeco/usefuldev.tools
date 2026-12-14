@@ -17,6 +17,7 @@ import {
   SidebarMenuItem,
   Sidebar as SidebarPrimitive,
   SidebarProvider,
+  SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
 import { pages } from '@/config/pages';
@@ -67,7 +68,15 @@ export const Sidebar: React.FC<Props> = ({ children, defaultOpen = true }) => {
         </SidebarContent>
         <SidebarBorderToggle />
       </SidebarPrimitive>
-      <main className='flex min-h-screen flex-1 flex-col'>{children}</main>
+      <main className='flex min-h-screen min-w-0 flex-1 flex-col'>
+        <div className='flex items-center gap-2 border-b px-3 py-3 md:hidden'>
+          <SidebarTrigger className='size-11' />
+          <Link href='/' className='font-semibold'>
+            {t('sidebar.appName')}
+          </Link>
+        </div>
+        {children}
+      </main>
     </SidebarProvider>
   );
 };

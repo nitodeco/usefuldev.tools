@@ -52,8 +52,8 @@ export const ColorWheel: React.FC<Props> = ({ hue, size = 200, thickness = 20, o
 
   const handlePointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left - center;
-    const y = e.clientY - rect.top - center;
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
     const angle = (Math.atan2(y, x) * 180) / Math.PI;
     const deg = (angle + 360) % 360;
 
@@ -69,7 +69,7 @@ export const ColorWheel: React.FC<Props> = ({ hue, size = 200, thickness = 20, o
   };
 
   return (
-    <div className='relative rounded-full focus-within:ring-2 focus-within:ring-ring'>
+    <div className='relative max-w-full rounded-full focus-within:ring-2 focus-within:ring-ring'>
       <input
         type='range'
         min={0}
@@ -84,7 +84,7 @@ export const ColorWheel: React.FC<Props> = ({ hue, size = 200, thickness = 20, o
         width={size}
         height={size}
         aria-hidden='true'
-        className='touch-none select-none'
+        className='h-auto max-w-full touch-none select-none'
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         style={{ display: 'block' }}

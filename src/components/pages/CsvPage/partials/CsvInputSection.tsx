@@ -42,9 +42,9 @@ export const CsvInputSection: React.FC<CsvInputSectionProps> = ({
   return (
     <Card>
       <CardHeader>
-        <div className='flex items-center justify-between'>
+        <div className='flex flex-wrap items-center justify-between gap-3'>
           <CardTitle className='text-xl'>{t('input')}</CardTitle>
-          <div className='flex items-center gap-3'>
+          <div className='flex flex-wrap items-center gap-3'>
             <Select value={mode} onValueChange={(value: ConversionMode) => onModeChange(value)}>
               <SelectTrigger className='w-48'>
                 <SelectValue />
@@ -72,7 +72,7 @@ export const CsvInputSection: React.FC<CsvInputSectionProps> = ({
       </CardHeader>
       <CardContent className='space-y-4'>
         <div className='space-y-2'>
-          <div className='flex items-center gap-4'>
+          <div className='flex flex-wrap items-center gap-4'>
             <div className='flex items-center gap-2'>
               <Switch
                 id='hasHeader'

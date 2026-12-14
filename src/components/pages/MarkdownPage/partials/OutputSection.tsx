@@ -12,7 +12,7 @@ export type Props = {
 export const OutputSection: React.FC<Props> = ({ value, label, onCopy, copied }) => {
   return (
     <div className='space-y-2'>
-      <div className='flex items-center justify-between'>
+      <div className='flex flex-wrap items-center justify-between gap-3'>
         <label className='text-sm font-medium text-foreground'>{label}</label>
         <CopyButton value={value} onCopy={onCopy} copied={copied} />
       </div>

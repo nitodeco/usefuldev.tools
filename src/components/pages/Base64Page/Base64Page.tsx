@@ -28,7 +28,7 @@ export const Base64Page: React.FC = () => {
   } = useBase64Operations();
 
   return (
-    <div className='container mx-auto max-w-4xl space-y-8 p-6'>
+    <div className='container mx-auto max-w-4xl space-y-8 md:p-6'>
       <div className='space-y-2'>
         <h1 className='text-3xl font-bold tracking-tight'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>

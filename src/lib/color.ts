@@ -13,21 +13,22 @@ export const round = (x: number, digits = 4) => {
 };
 
 export function hexToRgba(hex: string): RGBA {
-  try {
-    const color = chroma(hex);
-    const [r, g, b, a] = color.rgba();
+  const digits = hex.trim().replace(/^#/, '');
 
-    return { r: Math.round(r), g: Math.round(g), b: Math.round(b), a: round(a, 4) };
-  } catch (_error) {
+  if (!/^(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(digits)) {
     throw new Error('Invalid hex color');
   }
+
+  const [r, g, b, a] = chroma(`#${digits}`).rgba();
+
+  return { r, g, b, a };
 }
 
 export function rgbaToHex({ r, g, b, a }: RGBA, includeAlpha = false): string {
   const alpha = a == null ? 1 : a;
   const color = chroma.rgb(r, g, b, alpha);
 
-  return includeAlpha && alpha < 1 ? color.hex('rgba') : color.hex();
+  return includeAlpha && alpha < 1 ? color.hex('rgba') : color.hex('rgb');
 }
 
 export function rgbaToHsl({ r, g, b, a }: RGBA): HSL {
@@ -54,9 +55,9 @@ export function rgbaToOklch({ r, g, b, a }: RGBA): OKLCH {
   const [l, c, h] = color.oklch();
 
   return {
-    l: round(l, 4),
-    c: round(c, 4),
-    h: round(isNaN(h) ? 0 : h, 2),
+    l: clamp(round(l, 6), 0, 1),
+    c: r === g && g === b ? 0 : round(c, 6),
+    h: round(isNaN(h) ? 0 : h, 4),
     a,
   };
 }
@@ -73,25 +74,22 @@ export function oklchToRgba({ l, c, h, a }: OKLCH): RGBA {
   };
 }
 
+const GAMUT_ROUNDING_TOLERANCE = 0.000_05;
+
 export function oklchClipped({ l, c, h }: OKLCH): boolean {
-  try {
-    const color = chroma.oklch(l, c, h);
-    const [r, g, b] = color.rgb();
+  const color = chroma.oklch(l, c, h);
 
-    const haveValuesBeenClamped = r <= 0 || r >= 255 || g <= 0 || g >= 255 || b <= 0 || b >= 255;
-
-    if (c > 0.2) {
-      const backConverted = chroma.rgb(r, g, b).oklch();
-      const [, backC] = backConverted;
-      const chromaDiff = Math.abs(backC - c);
-
-      return chromaDiff > 0.05 || haveValuesBeenClamped;
-    }
-
-    return haveValuesBeenClamped;
-  } catch {
-    return true;
+  if (!color.clipped()) {
+    return false;
   }
+
+  const [lightness, greenRed, blueYellow] = color.oklab();
+  const hueInRadians = (h * Math.PI) / 180;
+
+  return (
+    Math.hypot(lightness - l, greenRed - c * Math.cos(hueInRadians), blueYellow - c * Math.sin(hueInRadians)) >
+    GAMUT_ROUNDING_TOLERANCE
+  );
 }
 
 export const formatRGB = ({ r, g, b }: RGBA) => {
@@ -108,17 +106,12 @@ export const formatRGBA = ({ r, g, b, a }: RGBA) => {
   const g_clamped = clamp(Math.round(g), 0, 255);
   const b_clamped = clamp(Math.round(b), 0, 255);
 
-  return `rgba(${r_clamped}, ${g_clamped}, ${b_clamped}, ${round(alpha, 2)})`;
+  return `rgba(${r_clamped}, ${g_clamped}, ${b_clamped}, ${round(alpha, 4)})`;
 };
 
-export const formatHSL = ({ h, s, l }: HSL) => {
-  const color = chroma.hsl(h, s / 100, l / 100);
+const formatAlpha = (alpha = 1) => (alpha < 1 ? ` / ${round(alpha, 4)}` : '');
 
-  return color.css('hsl');
-};
+export const formatHSL = ({ h, s, l, a }: HSL) => `hsl(${round(h)} ${round(s)}% ${round(l)}%${formatAlpha(a)})`;
 
-export const formatOKLCH = ({ l, c, h, a }: OKLCH) => {
-  const alpha = a != null ? ` / ${round(a, 2)}` : '';
-
-  return `oklch(${round(l, 3)} ${round(c, 3)} ${round(h, 1)}${alpha})`;
-};
+export const formatOKLCH = ({ l, c, h, a }: OKLCH) =>
+  `oklch(${round(l, 6)} ${round(c, 6)} ${round(h)}${formatAlpha(a)})`;

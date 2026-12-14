@@ -54,10 +54,10 @@ export const Base64InputSection: React.FC<Base64InputSectionProps> = ({
 
   return (
     <div className='space-y-4'>
-      <div className='flex items-center justify-between'>
+      <div className='flex flex-wrap items-center justify-between gap-3'>
         <h2 className='text-xl font-semibold'>{t('inputText')}</h2>
-        <div className='flex items-center gap-3'>
-          <Select value={mode} onValueChange={(value: Base64Mode) => onModeChange(value)}>
+        <div className='flex flex-wrap items-center gap-3'>
+          <Select disabled={isConverting} value={mode} onValueChange={(value: Base64Mode) => onModeChange(value)}>
             <SelectTrigger className='w-48'>
               <SelectValue placeholder={t('mode')} />
             </SelectTrigger>
@@ -69,7 +69,11 @@ export const Base64InputSection: React.FC<Base64InputSectionProps> = ({
               ))}
             </SelectContent>
           </Select>
-          <Select value={inputType} onValueChange={(value: Base64InputType) => onInputTypeChange(value)}>
+          <Select
+            disabled={isConverting}
+            value={inputType}
+            onValueChange={(value: Base64InputType) => onInputTypeChange(value)}
+          >
             <SelectTrigger className='w-36'>
               <SelectValue placeholder={t('inputType')} />
             </SelectTrigger>
@@ -103,11 +107,10 @@ export const Base64InputSection: React.FC<Base64InputSectionProps> = ({
           <FileUpload
             onFileUpload={onFileUpload}
             fileInfo={fileInfo}
-            accept='image/*,application/pdf,.txt,.json,.xml,.csv,.log'
-            maxSize={10 * 1024 * 1024}
+            accept={mode === 'decode' ? '.base64,.b64,.txt,text/plain' : '*/*'}
             disabled={isConverting}
             placeholder={t('dropFile')}
-            supportedFormats={t('supportedFormats')}
+            supportedFormats={mode === 'encode' ? t('supportedFormats') : t('decodeFormats')}
             formatFileSize={formatFileSize}
             error={error && !isValid ? error : undefined}
             showInfo={mode === 'encode'}
